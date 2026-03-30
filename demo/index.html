@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Components Library - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/demo.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Sidebar Navigation -->
+    <aside class="demo-sidebar" id="sidebar">
+        <div class="demo-sidebar-header">
+            <h1>Components</h1>
+            <p>110+ Tailwind Components</p>
+        </div>
+        <nav class="demo-nav">
+            <!-- Core Components -->
+            <div class="demo-nav-section open">
+                <div class="demo-nav-title" onclick="toggleSection(this)">
+                    Core Components
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="demo-nav-items">
+                    <a href="#navigation" class="demo-nav-link">Navigation (7)</a>
+                    <a href="#heroes" class="demo-nav-link">Heroes (10)</a>
+                    <a href="#features" class="demo-nav-link">Features (8)</a>
+                    <a href="#testimonials" class="demo-nav-link">Testimonials (5)</a>
+                    <a href="#cta" class="demo-nav-link">CTA (6)</a>
+                    <a href="#forms" class="demo-nav-link">Forms (5)</a>
+                    <a href="#pricing" class="demo-nav-link">Pricing (4)</a>
+                    <a href="#teams" class="demo-nav-link">Teams (3)</a>
+                    <a href="#stats" class="demo-nav-link">Stats (3)</a>
+                    <a href="#content" class="demo-nav-link">Content (5)</a>
+                    <a href="#footers" class="demo-nav-link">Footers (4)</a>
+                </div>
+            </div>
+
+            <!-- Funnel Components -->
+            <div class="demo-nav-section">
+                <div class="demo-nav-title" onclick="toggleSection(this)">
+                    Funnel Components
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="demo-nav-items">
+                    <a href="#landing-pages" class="demo-nav-link">Landing Pages (6)</a>
+                    <a href="#sales-pages" class="demo-nav-link">Sales Pages (6)</a>
+                    <a href="#checkout" class="demo-nav-link">Checkout (11)</a>
+                    <a href="#upsells" class="demo-nav-link">Upsells (6)</a>
+                    <a href="#thank-you" class="demo-nav-link">Thank You (5)</a>
+                    <a href="#scarcity" class="demo-nav-link">Scarcity (8)</a>
+                    <a href="#social-proof" class="demo-nav-link">Social Proof (10)</a>
+                    <a href="#lead-magnets" class="demo-nav-link">Lead Magnets (5)</a>
+                </div>
+            </div>
+
+            <!-- Complete Funnels -->
+            <div class="demo-nav-section">
+                <div class="demo-nav-title" onclick="toggleSection(this)">
+                    Complete Funnels
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+                <div class="demo-nav-items">
+                    <a href="#webinar-funnel" class="demo-nav-link">Webinar Funnel (3)</a>
+                    <a href="#product-funnel" class="demo-nav-link">Product Funnel (5)</a>
+                    <a href="#lead-magnet-funnel" class="demo-nav-link">Lead Magnet (2)</a>
+                    <a href="#consultation-funnel" class="demo-nav-link">Consultation (3)</a>
+                </div>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="demo-main" id="main">
+        <!-- Header -->
+        <header class="demo-header">
+            <button class="demo-toggle-sidebar" onclick="toggleSidebar()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+            <div class="demo-search">
+                <input type="text" placeholder="Search components..." id="searchInput" onkeyup="filterComponents()">
+            </div>
+            <div class="demo-actions">
+                <a href="https://github.com" class="demo-btn demo-btn-outline">GitHub</a>
+                <a href="docs.html" class="demo-btn demo-btn-primary">Documentation</a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="demo-hero">
+            <h1>Landing Components Library</h1>
+            <p>110+ production-ready Tailwind CSS components for landing pages, service pages, and sales funnels. Built with HTML5, Django templates, and minimal JavaScript.</p>
+            <div class="demo-hero-actions">
+                <a href="#navigation" class="demo-btn demo-btn-primary">Browse Components</a>
+                <a href="#complete-funnels" class="demo-btn demo-btn-outline" style="background: transparent; color: #fff; border-color: rgba(255,255,255,0.3);">Complete Funnels</a>
+            </div>
+        </section>
+
+        <div class="demo-content">
+            <!-- Stats Overview -->
+            <div class="demo-stats">
+                <div class="demo-stat">
+                    <div class="demo-stat-value">110+</div>
+                    <div class="demo-stat-label">Components</div>
+                </div>
+                <div class="demo-stat" style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                    <div class="demo-stat-value">13</div>
+                    <div class="demo-stat-label">Complete Pages</div>
+                </div>
+                <div class="demo-stat" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                    <div class="demo-stat-value">22</div>
+                    <div class="demo-stat-label">Categories</div>
+                </div>
+                <div class="demo-stat" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                    <div class="demo-stat-value">4</div>
+                    <div class="demo-stat-label">Funnel Templates</div>
+                </div>
+            </div>
+
+            <!-- Navigation Components -->
+            <section class="demo-section" id="navigation">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Navigation</h2>
+                    <p class="demo-section-desc">Headers, navbars, mobile menus, and navigation patterns.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/navigation/navbar-transparent.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/navbar-transparent-desktop.jpg" alt="Transparent Navbar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Transparent Navbar</h3>
+                            <p class="demo-card-desc">Transparent navbar with scroll effect</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navbar</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/navbar-solid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/navbar-solid-desktop.jpg" alt="Solid Navbar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Solid Navbar</h3>
+                            <p class="demo-card-desc">Classic solid background navbar</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navbar</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/navbar-centered.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/navbar-centered-desktop.jpg" alt="Centered Navbar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Centered Navbar</h3>
+                            <p class="demo-card-desc">Centered logo with balanced nav links</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navbar</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/navbar-mega-menu.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/navbar-mega-menu-desktop.jpg" alt="Mega Menu Navbar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Mega Menu Navbar</h3>
+                            <p class="demo-card-desc">Navbar with dropdown mega menus</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navbar</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/mobile-sidebar.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/mobile-sidebar-desktop.jpg" alt="Mobile Sidebar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Mobile Sidebar</h3>
+                            <p class="demo-card-desc">Slide-in mobile navigation</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Mobile</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/breadcrumbs.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/breadcrumbs-desktop.jpg" alt="Breadcrumbs" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Breadcrumbs</h3>
+                            <p class="demo-card-desc">Navigation breadcrumb styles</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navigation</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/navigation/tabs-navigation.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/navigation/tabs-navigation-desktop.jpg" alt="Tabs Navigation" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Tabs Navigation</h3>
+                            <p class="demo-card-desc">Tab-based content navigation</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Navigation</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Heroes Components -->
+            <section class="demo-section" id="heroes">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Heroes</h2>
+                    <p class="demo-section-desc">Hero sections for landing pages with various layouts and styles.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/heroes/hero-centered.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-centered-desktop.jpg" alt="Centered Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Centered Hero</h3>
+                            <p class="demo-card-desc">Center-aligned hero with CTA buttons</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-split.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-split-desktop.jpg" alt="Split Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Split Hero</h3>
+                            <p class="demo-card-desc">Two-column hero with image</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-video-bg.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-video-bg-desktop.jpg" alt="Video Background Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Video Background Hero</h3>
+                            <p class="demo-card-desc">Hero with video background</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-minimal.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-minimal-desktop.jpg" alt="Minimal Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Minimal Hero</h3>
+                            <p class="demo-card-desc">Clean, minimal hero section</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-with-form.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-with-form-desktop.jpg" alt="Hero with Form" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Hero with Form</h3>
+                            <p class="demo-card-desc">Hero with integrated signup form</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-with-search.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-with-search-desktop.jpg" alt="Hero with Search" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Hero with Search</h3>
+                            <p class="demo-card-desc">Hero with prominent search bar</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-slider.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-slider-desktop.jpg" alt="Hero Slider" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Hero Slider</h3>
+                            <p class="demo-card-desc">Carousel/slider hero section</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-with-stats.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-with-stats-desktop.jpg" alt="Hero with Stats" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Hero with Stats</h3>
+                            <p class="demo-card-desc">Hero featuring key statistics</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-parallax.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-parallax-desktop.jpg" alt="Parallax Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Parallax Hero</h3>
+                            <p class="demo-card-desc">Hero with parallax scroll effect</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/heroes/hero-testimonial.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/heroes/hero-testimonial-desktop.jpg" alt="Testimonial Hero" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Testimonial Hero</h3>
+                            <p class="demo-card-desc">Hero featuring a testimonial</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Hero</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Features Components -->
+            <section class="demo-section" id="features">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Features</h2>
+                    <p class="demo-section-desc">Feature sections to highlight product benefits and capabilities.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/features/features-grid-3col.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-grid-3col-desktop.jpg" alt="Features Grid 3Col" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">3-Column Grid</h3>
+                            <p class="demo-card-desc">Classic 3-column feature grid</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-alternating.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-alternating-desktop.jpg" alt="Features Alternating" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Alternating Layout</h3>
+                            <p class="demo-card-desc">Zigzag feature sections</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-tabbed.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-tabbed-desktop.jpg" alt="Features Tabbed" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Tabbed Features</h3>
+                            <p class="demo-card-desc">Tab-based feature showcase</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-timeline.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-timeline-desktop.jpg" alt="Features Timeline" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Timeline Features</h3>
+                            <p class="demo-card-desc">Features in timeline format</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-cards-hover.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-cards-hover-desktop.jpg" alt="Features Cards Hover" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Hover Cards</h3>
+                            <p class="demo-card-desc">Feature cards with hover effects</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-accordion.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-accordion-desktop.jpg" alt="Features Accordion" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Accordion Features</h3>
+                            <p class="demo-card-desc">Expandable feature sections</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-comparison.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-comparison-desktop.jpg" alt="Features Comparison" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Comparison Table</h3>
+                            <p class="demo-card-desc">Feature comparison layout</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/features/features-with-pattern.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/features/features-with-pattern-desktop.jpg" alt="Features With Pattern" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">With Pattern Background</h3>
+                            <p class="demo-card-desc">Features with decorative patterns</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Features</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="demo-section" id="testimonials">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Testimonials</h2>
+                    <p class="demo-section-desc">Customer testimonial sections and social proof elements.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/testimonials/testimonials-grid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/testimonials/testimonials-grid-desktop.jpg" alt="Testimonials Grid" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Testimonial Grid</h3>
+                            <p class="demo-card-desc">Grid layout for testimonials</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Testimonials</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/testimonials/testimonials-carousel.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/testimonials/testimonials-carousel-desktop.jpg" alt="Testimonials Carousel" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Testimonial Carousel</h3>
+                            <p class="demo-card-desc">Sliding testimonial carousel</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Testimonials</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/testimonials/testimonial-featured.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/testimonials/testimonial-featured-desktop.jpg" alt="Testimonial Featured" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Featured Testimonial</h3>
+                            <p class="demo-card-desc">Large single testimonial</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Testimonials</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/testimonials/testimonials-video.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/testimonials/testimonials-video-desktop.jpg" alt="Testimonials Video" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Video Testimonials</h3>
+                            <p class="demo-card-desc">Video-based testimonials</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Testimonials</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/testimonials/testimonials-wall.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/testimonials/testimonials-wall-desktop.jpg" alt="Testimonials Wall" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Testimonial Wall</h3>
+                            <p class="demo-card-desc">Masonry-style testimonial wall</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Testimonials</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <section class="demo-section" id="cta">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Call to Action</h2>
+                    <p class="demo-section-desc">CTA sections to drive conversions and user actions.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/cta/cta-simple.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-simple-desktop.jpg" alt="Cta Simple" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Simple CTA</h3>
+                            <p class="demo-card-desc">Clean, minimal call to action</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/cta/cta-split-form.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-split-form-desktop.jpg" alt="Cta Split Form" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Split CTA with Form</h3>
+                            <p class="demo-card-desc">CTA with embedded form</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/cta/cta-banner-fullwidth.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-banner-fullwidth-desktop.jpg" alt="Cta Banner Fullwidth" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Full-width Banner</h3>
+                            <p class="demo-card-desc">Full-width CTA banner</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/cta/cta-card-highlight.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-card-highlight-desktop.jpg" alt="Cta Card Highlight" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Highlighted Card CTA</h3>
+                            <p class="demo-card-desc">Card-style CTA section</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/cta/cta-countdown.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-countdown-desktop.jpg" alt="Cta Countdown" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Countdown CTA</h3>
+                            <p class="demo-card-desc">CTA with countdown timer</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/cta/cta-sticky-bottom.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/cta/cta-sticky-bottom-desktop.jpg" alt="Cta Sticky Bottom" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Sticky Bottom CTA</h3>
+                            <p class="demo-card-desc">Fixed bottom CTA bar</p>
+                            <div class="demo-card-meta"><span class="demo-badge">CTA</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Forms -->
+            <section class="demo-section" id="forms">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Forms</h2>
+                    <p class="demo-section-desc">Contact forms, newsletter signups, and input components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/forms/contact-simple.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/forms/contact-simple-desktop.jpg" alt="Contact Simple" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Simple Contact Form</h3>
+                            <p class="demo-card-desc">Basic contact form layout</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Form</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/forms/contact-with-map.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/forms/contact-with-map-desktop.jpg" alt="Contact With Map" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Contact with Map</h3>
+                            <p class="demo-card-desc">Contact form with map integration</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Form</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/forms/newsletter-inline.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/forms/newsletter-inline-desktop.jpg" alt="Newsletter Inline" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Inline Newsletter</h3>
+                            <p class="demo-card-desc">Horizontal newsletter signup</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Form</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/forms/multistep-wizard.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/forms/multistep-wizard-desktop.jpg" alt="Multistep Wizard" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Multi-step Wizard</h3>
+                            <p class="demo-card-desc">Step-by-step form wizard</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Form</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/forms/login-register.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/forms/login-register-desktop.jpg" alt="Login Register" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Login/Register</h3>
+                            <p class="demo-card-desc">Authentication forms</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Form</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Pricing -->
+            <section class="demo-section" id="pricing">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Pricing</h2>
+                    <p class="demo-section-desc">Pricing tables and comparison components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/pricing/pricing-cards.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/pricing/pricing-cards-desktop.jpg" alt="Pricing Cards" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Pricing Cards</h3>
+                            <p class="demo-card-desc">Card-based pricing tiers</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Pricing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/pricing/pricing-table.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/pricing/pricing-table-desktop.jpg" alt="Pricing Table" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Pricing Table</h3>
+                            <p class="demo-card-desc">Feature comparison table</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Pricing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/pricing/pricing-toggle.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/pricing/pricing-toggle-desktop.jpg" alt="Pricing Toggle" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Pricing with Toggle</h3>
+                            <p class="demo-card-desc">Monthly/annual toggle pricing</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Pricing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/pricing/pricing-simple.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/pricing/pricing-simple-desktop.jpg" alt="Pricing Simple" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Simple Pricing</h3>
+                            <p class="demo-card-desc">Minimal pricing display</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Pricing</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Teams -->
+            <section class="demo-section" id="teams">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Teams</h2>
+                    <p class="demo-section-desc">Team member showcases and about sections.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/teams/team-grid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/teams/team-grid-desktop.jpg" alt="Team Grid" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Team Grid</h3>
+                            <p class="demo-card-desc">Grid layout for team members</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Team</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/teams/team-list.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/teams/team-list-desktop.jpg" alt="Team List" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Team List</h3>
+                            <p class="demo-card-desc">Horizontal team list</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Team</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/teams/team-cards-social.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/teams/team-cards-social-desktop.jpg" alt="Team Cards Social" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Team Cards with Social</h3>
+                            <p class="demo-card-desc">Team cards with social links</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Team</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Stats -->
+            <section class="demo-section" id="stats">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Stats</h2>
+                    <p class="demo-section-desc">Statistics and metrics display components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/stats/stats-centered.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/stats/stats-centered-desktop.jpg" alt="Stats Centered" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Centered Stats</h3>
+                            <p class="demo-card-desc">Center-aligned statistics</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Stats</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/stats/stats-grid-icons.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/stats/stats-grid-icons-desktop.jpg" alt="Stats Grid Icons" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Stats with Icons</h3>
+                            <p class="demo-card-desc">Stats grid with icons</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Stats</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/stats/stats-timeline.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/stats/stats-timeline-desktop.jpg" alt="Stats Timeline" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Timeline Stats</h3>
+                            <p class="demo-card-desc">Stats in timeline format</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Stats</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Content -->
+            <section class="demo-section" id="content">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Content</h2>
+                    <p class="demo-section-desc">Content sections, FAQ, blogs, and process steps.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/content/content-text-image.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/content/content-text-image-desktop.jpg" alt="Content Text Image" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Text with Image</h3>
+                            <p class="demo-card-desc">Content section with image</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Content</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/content/blog-grid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/content/blog-grid-desktop.jpg" alt="Blog Grid" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Blog Grid</h3>
+                            <p class="demo-card-desc">Blog post grid layout</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Content</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/content/faq-accordion.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/content/faq-accordion-desktop.jpg" alt="Faq Accordion" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">FAQ Accordion</h3>
+                            <p class="demo-card-desc">Expandable FAQ section</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Content</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/content/logos-clients.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/content/logos-clients-desktop.jpg" alt="Logos Clients" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Client Logos</h3>
+                            <p class="demo-card-desc">Client/partner logo showcase</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Content</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/content/process-steps.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/content/process-steps-desktop.jpg" alt="Process Steps" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Process Steps</h3>
+                            <p class="demo-card-desc">Step-by-step process display</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Content</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Footers -->
+            <section class="demo-section" id="footers">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Footers</h2>
+                    <p class="demo-section-desc">Footer layouts and patterns.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/footers/footer-multicolumn.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/footers/footer-multicolumn-desktop.jpg" alt="Footer Multicolumn" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Multi-column Footer</h3>
+                            <p class="demo-card-desc">Footer with multiple link columns</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Footer</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/footers/footer-minimal.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/footers/footer-minimal-desktop.jpg" alt="Footer Minimal" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Minimal Footer</h3>
+                            <p class="demo-card-desc">Simple, clean footer</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Footer</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/footers/footer-newsletter.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/footers/footer-newsletter-desktop.jpg" alt="Footer Newsletter" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Footer with Newsletter</h3>
+                            <p class="demo-card-desc">Footer with newsletter signup</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Footer</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/footers/footer-sticky-social.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/footers/footer-sticky-social-desktop.jpg" alt="Footer Sticky Social" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Footer with Social</h3>
+                            <p class="demo-card-desc">Footer with social media links</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Footer</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Landing Pages -->
+            <section class="demo-section" id="landing-pages">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Landing Pages</h2>
+                    <p class="demo-section-desc">Top-of-funnel landing page components for lead capture.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/landing-pages/lead-magnet-landing.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/lead-magnet-landing-desktop.jpg" alt="Lead Magnet Landing" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Lead Magnet Landing</h3>
+                            <p class="demo-card-desc">Lead capture with free resource</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/landing-pages/webinar-registration.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/webinar-registration-desktop.jpg" alt="Webinar Registration" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Webinar Registration</h3>
+                            <p class="demo-card-desc">Webinar signup page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/landing-pages/free-trial-signup.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/free-trial-signup-desktop.jpg" alt="Free Trial Signup" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Free Trial Signup</h3>
+                            <p class="demo-card-desc">SaaS trial registration</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/landing-pages/consultation-landing.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/consultation-landing-desktop.jpg" alt="Consultation Landing" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Consultation Landing</h3>
+                            <p class="demo-card-desc">Free consultation booking</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/landing-pages/quiz-assessment.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/quiz-assessment-desktop.jpg" alt="Quiz Assessment" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Quiz Assessment</h3>
+                            <p class="demo-card-desc">Interactive quiz lead capture</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/landing-pages/vsl-video-sales.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/landing-pages/vsl-video-sales-desktop.jpg" alt="Vsl Video Sales" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">VSL Video Sales</h3>
+                            <p class="demo-card-desc">Video sales letter landing</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Landing</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Sales Pages -->
+            <section class="demo-section" id="sales-pages">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Sales Pages</h2>
+                    <p class="demo-section-desc">Sales page components for product and service offers.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/sales-pages/sales-longform.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/sales-longform-desktop.jpg" alt="Sales Longform" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Long-form Sales</h3>
+                            <p class="demo-card-desc">Extended sales letter page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/sales-pages/sales-shortform.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/sales-shortform-desktop.jpg" alt="Sales Shortform" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Short-form Sales</h3>
+                            <p class="demo-card-desc">Concise sales page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/sales-pages/service-presentation.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/service-presentation-desktop.jpg" alt="Service Presentation" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Service Presentation</h3>
+                            <p class="demo-card-desc">Service offering page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/sales-pages/course-landing.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/course-landing-desktop.jpg" alt="Course Landing" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Course Landing</h3>
+                            <p class="demo-card-desc">Online course sales page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/sales-pages/saas-pricing-page.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/saas-pricing-page-desktop.jpg" alt="Saas Pricing Page" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">SaaS Pricing Page</h3>
+                            <p class="demo-card-desc">Software pricing page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/sales-pages/event-registration.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/sales-pages/event-registration-desktop.jpg" alt="Event Registration" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Event Registration</h3>
+                            <p class="demo-card-desc">Event/conference sales page</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Sales</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Checkout -->
+            <section class="demo-section" id="checkout">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Checkout</h2>
+                    <p class="demo-section-desc">Checkout flow components for order completion.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/checkout/checkout-single-product.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/checkout-single-product-desktop.jpg" alt="Checkout Single Product" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Single Product Checkout</h3>
+                            <p class="demo-card-desc">One-page product checkout</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/checkout/checkout-multistep.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/checkout-multistep-desktop.jpg" alt="Checkout Multistep" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Multi-step Checkout</h3>
+                            <p class="demo-card-desc">Step-by-step checkout process</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/checkout/order-bump-section.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/order-bump-section-desktop.jpg" alt="Order Bump Section" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Order Bump</h3>
+                            <p class="demo-card-desc">Add-on offer at checkout</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/checkout/payment-form.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/payment-form-desktop.jpg" alt="Payment Form" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Payment Form</h3>
+                            <p class="demo-card-desc">Credit card payment form</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/checkout/trust-badges.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/trust-badges-desktop.jpg" alt="Trust Badges" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Trust Badges</h3>
+                            <p class="demo-card-desc">Security and trust indicators</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/checkout/guarantee-section.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/checkout/guarantee-section-desktop.jpg" alt="Guarantee Section" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Guarantee Section</h3>
+                            <p class="demo-card-desc">Money-back guarantee display</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Checkout</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Upsells -->
+            <section class="demo-section" id="upsells">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Upsells</h2>
+                    <p class="demo-section-desc">Post-purchase upsell and cross-sell components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/upsells/upsell-one-click.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/upsell-one-click-desktop.jpg" alt="Upsell One Click" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">One-Click Upsell</h3>
+                            <p class="demo-card-desc">Instant add-on purchase</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/upsells/upsell-comparison.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/upsell-comparison-desktop.jpg" alt="Upsell Comparison" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Upsell Comparison</h3>
+                            <p class="demo-card-desc">Upgrade comparison offer</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/upsells/bundle-discount.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/bundle-discount-desktop.jpg" alt="Bundle Discount" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Bundle Discount</h3>
+                            <p class="demo-card-desc">Product bundle offer</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/upsells/related-products.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/related-products-desktop.jpg" alt="Related Products" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Related Products</h3>
+                            <p class="demo-card-desc">Cross-sell product grid</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/upsells/also-bought.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/also-bought-desktop.jpg" alt="Also Bought" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Also Bought</h3>
+                            <p class="demo-card-desc">Frequently bought together</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/upsells/upsell-countdown.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/upsells/upsell-countdown-desktop.jpg" alt="Upsell Countdown" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Upsell with Countdown</h3>
+                            <p class="demo-card-desc">Time-limited upsell offer</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-warning">Upsell</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Thank You -->
+            <section class="demo-section" id="thank-you">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Thank You</h2>
+                    <p class="demo-section-desc">Post-conversion confirmation and onboarding components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/thank-you/confirmation-animated.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/thank-you/confirmation-animated-desktop.jpg" alt="Confirmation Animated" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Animated Confirmation</h3>
+                            <p class="demo-card-desc">Celebratory success message</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Thank You</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/thank-you/next-steps-checklist.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/thank-you/next-steps-checklist-desktop.jpg" alt="Next Steps Checklist" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Next Steps Checklist</h3>
+                            <p class="demo-card-desc">Post-purchase action items</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Thank You</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/thank-you/onboarding-video.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/thank-you/onboarding-video-desktop.jpg" alt="Onboarding Video" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Onboarding Video</h3>
+                            <p class="demo-card-desc">Welcome video section</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Thank You</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/thank-you/social-share.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/thank-you/social-share-desktop.jpg" alt="Social Share" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Social Share</h3>
+                            <p class="demo-card-desc">Social sharing buttons</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Thank You</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/thank-you/referral-program.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/thank-you/referral-program-desktop.jpg" alt="Referral Program" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Referral Program</h3>
+                            <p class="demo-card-desc">Refer-a-friend section</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-success">Thank You</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Scarcity -->
+            <section class="demo-section" id="scarcity">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Scarcity</h2>
+                    <p class="demo-section-desc">Urgency and scarcity components to drive action.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/scarcity/countdown-circular.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/countdown-circular-desktop.jpg" alt="Countdown Circular" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Circular Countdown</h3>
+                            <p class="demo-card-desc">SVG circular timer</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/countdown-inline.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/countdown-inline-desktop.jpg" alt="Countdown Inline" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Inline Countdown</h3>
+                            <p class="demo-card-desc">Horizontal countdown timer</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/limited-spots-badge.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/limited-spots-badge-desktop.jpg" alt="Limited Spots Badge" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Limited Spots Badge</h3>
+                            <p class="demo-card-desc">Availability indicator</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/stock-counter.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/stock-counter-desktop.jpg" alt="Stock Counter" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Stock Counter</h3>
+                            <p class="demo-card-desc">Inventory level display</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/flash-sale-banner.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/flash-sale-banner-desktop.jpg" alt="Flash Sale Banner" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Flash Sale Banner</h3>
+                            <p class="demo-card-desc">Animated sale announcement</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/exit-intent-popup.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/exit-intent-popup-desktop.jpg" alt="Exit Intent Popup" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Exit Intent Popup</h3>
+                            <p class="demo-card-desc">Last-chance exit popup</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/sticky-countdown-bar.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/sticky-countdown-bar-desktop.jpg" alt="Sticky Countdown Bar" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Sticky Countdown Bar</h3>
+                            <p class="demo-card-desc">Fixed countdown header</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/scarcity/seasonal-urgency.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/scarcity/seasonal-urgency-desktop.jpg" alt="Seasonal Urgency" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Seasonal Urgency</h3>
+                            <p class="demo-card-desc">Holiday/event sale sections</p>
+                            <div class="demo-card-meta"><span class="demo-badge" style="background: #fef2f2; color: #dc2626;">Scarcity</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Social Proof -->
+            <section class="demo-section" id="social-proof">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Social Proof</h2>
+                    <p class="demo-section-desc">Trust and credibility components.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/social-proof/live-notifications.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/live-notifications-desktop.jpg" alt="Live Notifications" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Live Notifications</h3>
+                            <p class="demo-card-desc">Real-time purchase alerts</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/review-carousel-ratings.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/review-carousel-ratings-desktop.jpg" alt="Review Carousel Ratings" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Review Carousel</h3>
+                            <p class="demo-card-desc">Customer reviews with ratings</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/video-testimonials-grid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/video-testimonials-grid-desktop.jpg" alt="Video Testimonials Grid" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Video Testimonials</h3>
+                            <p class="demo-card-desc">Video review grid</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/case-study-cards.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/case-study-cards-desktop.jpg" alt="Case Study Cards" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Case Study Cards</h3>
+                            <p class="demo-card-desc">Success story highlights</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/logo-wall-clients.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/logo-wall-clients-desktop.jpg" alt="Logo Wall Clients" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Logo Wall</h3>
+                            <p class="demo-card-desc">Client logo showcase</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/trust-badges-row.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/trust-badges-row-desktop.jpg" alt="Trust Badges Row" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Trust Badges</h3>
+                            <p class="demo-card-desc">Security and payment badges</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/certification-seals.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/certification-seals-desktop.jpg" alt="Certification Seals" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Certification Seals</h3>
+                            <p class="demo-card-desc">Industry certifications</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/money-back-guarantee.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/money-back-guarantee-desktop.jpg" alt="Money Back Guarantee" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Money-Back Guarantee</h3>
+                            <p class="demo-card-desc">Guarantee badges and seals</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/press-mentions.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/press-mentions-desktop.jpg" alt="Press Mentions" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Press Mentions</h3>
+                            <p class="demo-card-desc">Media features and quotes</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/social-proof/user-counter.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/social-proof/user-counter-desktop.jpg" alt="User Counter" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">User Counter</h3>
+                            <p class="demo-card-desc">Active user displays</p>
+                            <div class="demo-card-meta"><span class="demo-badge">Social Proof</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Funnel: Lead Magnets -->
+            <section class="demo-section" id="lead-magnets">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Funnel: Lead Magnets</h2>
+                    <p class="demo-section-desc">Lead capture tools and interactive elements.</p>
+                </div>
+                <div class="demo-grid">
+                    <a href="../components/funnels/lead-magnets/pdf-preview-download.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnets/pdf-preview-download-desktop.jpg" alt="Pdf Preview Download" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">PDF Preview Download</h3>
+                            <p class="demo-card-desc">Downloadable resource preview</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Lead Magnet</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/lead-magnets/email-course-signup.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnets/email-course-signup-desktop.jpg" alt="Email Course Signup" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Email Course Signup</h3>
+                            <p class="demo-card-desc">Multi-day email course</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Lead Magnet</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/lead-magnets/calculator-tool.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnets/calculator-tool-desktop.jpg" alt="Calculator Tool" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Calculator Tool</h3>
+                            <p class="demo-card-desc">Interactive ROI calculator</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Lead Magnet</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/lead-magnets/quiz-assessment-steps.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnets/quiz-assessment-steps-desktop.jpg" alt="Quiz Assessment Steps" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Quiz Assessment</h3>
+                            <p class="demo-card-desc">Multi-step assessment quiz</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Lead Magnet</span></div>
+                        </div>
+                    </a>
+                    <a href="../components/funnels/lead-magnets/resource-library-grid.html" class="demo-card">
+                        <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnets/resource-library-grid-desktop.jpg" alt="Resource Library Grid" loading="lazy"></div>
+                        <div class="demo-card-content">
+                            <h3 class="demo-card-title">Resource Library</h3>
+                            <p class="demo-card-desc">Downloadable resources grid</p>
+                            <div class="demo-card-meta"><span class="demo-badge demo-badge-purple">Lead Magnet</span></div>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Complete Funnels -->
+            <section class="demo-section" id="complete-funnels">
+                <div class="demo-section-header">
+                    <h2 class="demo-section-title">Complete Funnels</h2>
+                    <p class="demo-section-desc">Full multi-page funnel templates ready to use.</p>
+                </div>
+
+                <!-- Webinar Funnel -->
+                <div id="webinar-funnel" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Webinar Funnel (3 pages)</h3>
+                    <div class="demo-grid">
+                        <a href="../templates/complete-funnels/webinar-funnel/1-landing.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/webinar-funnel/1-landing-desktop.jpg" alt="Webinar Landing" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">1. Landing Page</h3>
+                                <p class="demo-card-desc">Webinar registration with countdown</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 1</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/webinar-funnel/2-registration.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/webinar-funnel/2-registration-desktop.jpg" alt="Webinar Registration" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">2. Registration Confirm</h3>
+                                <p class="demo-card-desc">Calendar add and reminder setup</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 2</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/webinar-funnel/3-thank-you.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/webinar-funnel/3-thank-you-desktop.jpg" alt="Webinar Thank You" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">3. Thank You + Offer</h3>
+                                <p class="demo-card-desc">Post-webinar upsell page</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 3</span></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Lead Magnet Funnel -->
+                <div id="lead-magnet-funnel" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Lead Magnet Funnel (2 pages)</h3>
+                    <div class="demo-grid">
+                        <a href="../templates/complete-funnels/lead-magnet-funnel/1-landing.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnet-funnel/1-landing-desktop.jpg" alt="Lead Magnet Landing" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">1. Landing Page</h3>
+                                <p class="demo-card-desc">Lead capture with free resource</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 1</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/lead-magnet-funnel/2-thank-you-download.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/lead-magnet-funnel/2-thank-you-download-desktop.jpg" alt="Lead Magnet Thank You" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">2. Thank You + Download</h3>
+                                <p class="demo-card-desc">Download delivery with upsell</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 2</span></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Consultation Funnel -->
+                <div id="consultation-funnel" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Consultation Funnel (3 pages)</h3>
+                    <div class="demo-grid">
+                        <a href="../templates/complete-funnels/consultation-funnel/1-landing.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/consultation-funnel/1-landing-desktop.jpg" alt="Consultation Landing" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">1. Application Page</h3>
+                                <p class="demo-card-desc">Consultation qualification form</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 1</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/consultation-funnel/2-application-form.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/consultation-funnel/2-application-form-desktop.jpg" alt="Consultation Application" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">2. Calendar Booking</h3>
+                                <p class="demo-card-desc">Time slot selection</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 2</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/consultation-funnel/3-confirmation.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/consultation-funnel/3-confirmation-desktop.jpg" alt="Consultation Confirmation" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">3. Confirmation</h3>
+                                <p class="demo-card-desc">Booking details and preparation</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 3</span></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product Funnel -->
+                <div id="product-funnel" class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Product Funnel (5 pages)</h3>
+                    <div class="demo-grid">
+                        <a href="../templates/complete-funnels/product-funnel/1-landing.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/product-funnel/1-landing-desktop.jpg" alt="Product Landing" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">1. Landing Page</h3>
+                                <p class="demo-card-desc">Product introduction and capture</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 1</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/product-funnel/2-sales-page.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/product-funnel/2-sales-page-desktop.jpg" alt="Product Sales Page" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">2. Sales Page</h3>
+                                <p class="demo-card-desc">Long-form sales with testimonials</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 2</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/product-funnel/3-checkout.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/product-funnel/3-checkout-desktop.jpg" alt="Product Checkout" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">3. Checkout</h3>
+                                <p class="demo-card-desc">Secure checkout with order bump</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 3</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/product-funnel/4-upsell.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/product-funnel/4-upsell-desktop.jpg" alt="Product Upsell" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">4. Upsell</h3>
+                                <p class="demo-card-desc">One-time offer post-purchase</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 4</span></div>
+                            </div>
+                        </a>
+                        <a href="../templates/complete-funnels/product-funnel/5-thank-you.html" class="demo-card">
+                            <div class="demo-card-preview"><img src="../assets/screenshots/funnels/product-funnel/5-thank-you-desktop.jpg" alt="Product Thank You" loading="lazy"></div>
+                            <div class="demo-card-content">
+                                <h3 class="demo-card-title">5. Thank You</h3>
+                                <p class="demo-card-desc">Confirmation and onboarding</p>
+                                <div class="demo-card-meta"><span class="demo-badge">Step 5</span></div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // Toggle sidebar sections
+        function toggleSection(element) {
+            const section = element.parentElement;
+            section.classList.toggle('open');
+        }
+
+        // Toggle mobile sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('open');
+        }
+
+        // Search/filter components
+        function filterComponents() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.demo-card');
+
+            cards.forEach(card => {
+                const title = card.querySelector('.demo-card-title')?.textContent.toLowerCase() || '';
+                const desc = card.querySelector('.demo-card-desc')?.textContent.toLowerCase() || '';
+
+                if (title.includes(query) || desc.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('.demo-nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+
+                // Close mobile sidebar
+                document.getElementById('sidebar').classList.remove('open');
+
+                // Update active state
+                document.querySelectorAll('.demo-nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Highlight current section on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.demo-section');
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.demo-nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Intercept clicks on component cards to use preview page
+        document.querySelectorAll('.demo-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                const href = this.getAttribute('href');
+                if (href && href.endsWith('.html')) {
+                    window.location.href = 'preview.html?component=' + encodeURIComponent(href);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

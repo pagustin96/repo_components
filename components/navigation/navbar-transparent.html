@@ -1,0 +1,113 @@
+<!-- Navbar Transparent - Ideal for hero sections with background images -->
+<header class="absolute top-0 left-0 right-0 z-50" data-sticky-header data-sticky-threshold="50">
+    <nav class="container-custom">
+        <div class="flex items-center justify-between py-4">
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-lg flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <span class="text-xl font-bold text-white">Brand</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#features" class="text-white/80 hover:text-white transition-colors font-medium">Features</a>
+                <a href="#pricing" class="text-white/80 hover:text-white transition-colors font-medium">Pricing</a>
+                <a href="#testimonials" class="text-white/80 hover:text-white transition-colors font-medium">Testimonials</a>
+                <a href="#faq" class="text-white/80 hover:text-white transition-colors font-medium">FAQ</a>
+                <a href="#contact" class="text-white/80 hover:text-white transition-colors font-medium">Contact</a>
+            </div>
+
+            <!-- Desktop CTA -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="/login" class="text-white/80 hover:text-white transition-colors font-medium">Sign In</a>
+                <a href="/signup" class="btn bg-white text-gray-900 hover:bg-gray-100">Get Started</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button
+                type="button"
+                class="lg:hidden p-2 text-white"
+                data-menu-toggle="mobile-menu"
+                aria-label="Toggle menu"
+                aria-expanded="false"
+            >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu fixed inset-0 bg-gray-900/95 backdrop-blur-lg z-50 lg:hidden transform translate-x-full transition-transform duration-300">
+        <div class="flex flex-col h-full">
+            <div class="flex items-center justify-between p-4 border-b border-white/10">
+                <a href="/" class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-white">Brand</span>
+                </a>
+                <button
+                    type="button"
+                    class="p-2 text-white"
+                    data-menu-toggle="mobile-menu"
+                    aria-label="Close menu"
+                >
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex-1 px-4 py-8 space-y-4">
+                <a href="#features" class="block text-lg text-white/80 hover:text-white py-2">Features</a>
+                <a href="#pricing" class="block text-lg text-white/80 hover:text-white py-2">Pricing</a>
+                <a href="#testimonials" class="block text-lg text-white/80 hover:text-white py-2">Testimonials</a>
+                <a href="#faq" class="block text-lg text-white/80 hover:text-white py-2">FAQ</a>
+                <a href="#contact" class="block text-lg text-white/80 hover:text-white py-2">Contact</a>
+            </nav>
+            <div class="p-4 border-t border-white/10 space-y-3">
+                <a href="/login" class="block text-center text-white py-3">Sign In</a>
+                <a href="/signup" class="btn btn-full bg-white text-gray-900 hover:bg-gray-100">Get Started</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<style>
+    /* Scrolled state */
+    [data-sticky-header].scrolled {
+        position: fixed;
+        background-color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow-md);
+    }
+
+    [data-sticky-header].scrolled a:not(.btn) {
+        color: var(--color-text);
+    }
+
+    [data-sticky-header].scrolled a:not(.btn):hover {
+        color: var(--color-primary);
+    }
+
+    [data-sticky-header].scrolled .btn {
+        background-color: var(--color-primary);
+        color: white;
+    }
+
+    [data-sticky-header].scrolled button {
+        color: var(--color-text);
+    }
+
+    /* Mobile menu open state */
+    .mobile-menu.open {
+        transform: translateX(0);
+    }
+</style>

@@ -1,0 +1,183 @@
+<!-- Quiz Assessment Steps - Multi-step quiz lead magnet -->
+<section class="py-16 bg-gradient-to-br from-purple-600 to-indigo-700 min-h-screen">
+    <div class="container-custom">
+        <div class="max-w-2xl mx-auto">
+            <!-- Quiz Container -->
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden" data-quiz>
+                <!-- Progress Bar -->
+                <div class="h-2 bg-gray-200">
+                    <div class="h-full bg-primary-500 transition-all duration-300" style="width: 20%" data-quiz-progress></div>
+                </div>
+
+                <!-- Quiz Content -->
+                <div class="p-8">
+                    <!-- Step Indicator -->
+                    <div class="text-center mb-8">
+                        <span class="text-sm text-gray-500">Question <span data-current-step>1</span> of 5</span>
+                    </div>
+
+                    <!-- Question 1 -->
+                    <div class="quiz-step" data-step="1">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+                            What's your primary business goal?
+                        </h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q1" value="growth" class="w-5 h-5 text-primary-600">
+                                <div>
+                                    <span class="font-medium text-gray-900">Grow revenue</span>
+                                    <p class="text-sm text-gray-500">I want to increase sales and revenue</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q1" value="efficiency" class="w-5 h-5 text-primary-600">
+                                <div>
+                                    <span class="font-medium text-gray-900">Improve efficiency</span>
+                                    <p class="text-sm text-gray-500">I want to save time and reduce costs</p>
+                                </div>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q1" value="scale" class="w-5 h-5 text-primary-600">
+                                <div>
+                                    <span class="font-medium text-gray-900">Scale operations</span>
+                                    <p class="text-sm text-gray-500">I want to handle more without more staff</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-step hidden" data-step="2">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+                            What's your current team size?
+                        </h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q2" value="solo" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">Just me (solo)</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q2" value="small" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">2-10 people</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q2" value="medium" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">11-50 people</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q2" value="large" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">50+ people</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-step hidden" data-step="3">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">
+                            What's your biggest challenge?
+                        </h2>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q3" value="leads" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">Getting more leads</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q3" value="conversion" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">Converting leads to customers</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q3" value="retention" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">Retaining customers</span>
+                            </label>
+                            <label class="flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500 transition-colors">
+                                <input type="radio" name="q3" value="automation" class="w-5 h-5 text-primary-600">
+                                <span class="font-medium text-gray-900">Automating processes</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Results Step (Email Gate) -->
+                    <div class="quiz-step hidden" data-step="results">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h2 class="text-2xl font-bold text-gray-900 mb-4">
+                                Your Results Are Ready!
+                            </h2>
+                            <p class="text-gray-600 mb-8">
+                                Based on your answers, we've created a personalized strategy plan just for you.
+                            </p>
+
+                            <form class="space-y-4 max-w-sm mx-auto">
+                                <input type="email" class="input" placeholder="Enter your email" required>
+                                <button type="submit" class="btn btn-primary btn-lg w-full">
+                                    Get My Results
+                                </button>
+                            </form>
+
+                            <p class="text-xs text-gray-500 mt-4">
+                                We'll email your personalized report instantly.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="flex justify-between mt-8" data-quiz-nav>
+                        <button type="button" class="btn btn-outline" data-prev disabled>
+                            ← Back
+                        </button>
+                        <button type="button" class="btn btn-primary" data-next>
+                            Next →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Simple quiz navigation
+document.querySelectorAll('[data-quiz]').forEach(quiz => {
+    let currentStep = 1;
+    const totalSteps = 3;
+    const steps = quiz.querySelectorAll('.quiz-step');
+    const progressBar = quiz.querySelector('[data-quiz-progress]');
+    const stepIndicator = quiz.querySelector('[data-current-step]');
+    const prevBtn = quiz.querySelector('[data-prev]');
+    const nextBtn = quiz.querySelector('[data-next]');
+
+    function showStep(step) {
+        steps.forEach(s => s.classList.add('hidden'));
+
+        if (step > totalSteps) {
+            quiz.querySelector('[data-step="results"]').classList.remove('hidden');
+            quiz.querySelector('[data-quiz-nav]').classList.add('hidden');
+            progressBar.style.width = '100%';
+        } else {
+            quiz.querySelector(`[data-step="${step}"]`).classList.remove('hidden');
+            progressBar.style.width = `${(step / totalSteps) * 100}%`;
+            stepIndicator.textContent = step;
+        }
+
+        prevBtn.disabled = step <= 1;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (currentStep <= totalSteps) {
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+
+    prevBtn.addEventListener('click', () => {
+        if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+});
+</script>

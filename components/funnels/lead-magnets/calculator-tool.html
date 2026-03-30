@@ -1,0 +1,166 @@
+<!-- Calculator Tool - Interactive calculator lead magnet -->
+<section class="py-16 bg-gray-50">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="inline-block px-4 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-4">
+                    Free Calculator
+                </span>
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">
+                    ROI Calculator
+                </h2>
+                <p class="text-gray-600">
+                    Discover how much you could save with our solution
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <form class="space-y-6" data-calculator-form>
+                    <!-- Input 1 -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Monthly Marketing Budget
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">$</span>
+                            <input type="number" class="input pl-8" placeholder="5000" data-calc-budget required>
+                        </div>
+                    </div>
+
+                    <!-- Input 2 -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Current Conversion Rate (%)
+                        </label>
+                        <input type="number" class="input" placeholder="2" data-calc-conversion required>
+                    </div>
+
+                    <!-- Input 3 -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">
+                            Average Order Value
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">$</span>
+                            <input type="number" class="input pl-8" placeholder="100" data-calc-aov required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-full">
+                        Calculate My ROI
+                    </button>
+                </form>
+
+                <!-- Results (Hidden initially) -->
+                <div class="hidden mt-8 pt-8 border-t border-gray-200" data-calculator-results>
+                    <h3 class="text-lg font-bold text-gray-900 mb-6 text-center">Your Estimated Results</h3>
+
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-green-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-green-600 mb-1">Monthly Revenue Increase</p>
+                            <p class="text-3xl font-bold text-green-700" data-result-revenue>$0</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-blue-600 mb-1">Annual Savings</p>
+                            <p class="text-3xl font-bold text-blue-700" data-result-savings>$0</p>
+                        </div>
+                        <div class="bg-purple-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-purple-600 mb-1">New Conversion Rate</p>
+                            <p class="text-3xl font-bold text-purple-700" data-result-conversion>0%</p>
+                        </div>
+                        <div class="bg-yellow-50 rounded-xl p-4 text-center">
+                            <p class="text-sm text-yellow-600 mb-1">ROI</p>
+                            <p class="text-3xl font-bold text-yellow-700" data-result-roi>0x</p>
+                        </div>
+                    </div>
+
+                    <!-- Email Gate -->
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h4 class="font-semibold text-gray-900 mb-2">Get Your Detailed Report</h4>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Enter your email to receive a comprehensive analysis with actionable recommendations.
+                        </p>
+                        <form class="flex gap-2">
+                            <input type="email" class="input flex-1" placeholder="your@email.com" required>
+                            <button type="submit" class="btn btn-primary">Send Report</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Savings Calculator Variant -->
+<section class="py-16 bg-white">
+    <div class="container-custom">
+        <div class="max-w-lg mx-auto bg-gradient-to-br from-primary-600 to-primary-800 rounded-2xl p-8 text-white">
+            <div class="text-center mb-6">
+                <span class="text-4xl mb-4 block">💰</span>
+                <h3 class="text-2xl font-bold mb-2">Savings Calculator</h3>
+                <p class="text-primary-100">See how much you could save</p>
+            </div>
+
+            <!-- Slider Input -->
+            <div class="mb-6">
+                <div class="flex justify-between text-sm mb-2">
+                    <span>Team Size</span>
+                    <span data-team-size>10 people</span>
+                </div>
+                <input type="range" min="1" max="100" value="10" class="w-full" data-team-slider>
+            </div>
+
+            <!-- Result Display -->
+            <div class="bg-white/10 backdrop-blur rounded-xl p-6 text-center mb-6">
+                <p class="text-primary-200 text-sm mb-1">Estimated Monthly Savings</p>
+                <p class="text-4xl font-bold" data-savings-result>$2,500</p>
+                <p class="text-sm text-primary-200 mt-2">per month with our solution</p>
+            </div>
+
+            <button class="btn bg-white text-primary-700 hover:bg-gray-100 w-full">
+                Get Custom Quote
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+// Simple calculator functionality
+document.querySelectorAll('[data-calculator-form]').forEach(form => {
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const budget = parseFloat(form.querySelector('[data-calc-budget]').value) || 0;
+        const conversion = parseFloat(form.querySelector('[data-calc-conversion]').value) || 0;
+        const aov = parseFloat(form.querySelector('[data-calc-aov]').value) || 0;
+
+        // Sample calculations (adjust formulas as needed)
+        const improvedConversion = conversion * 1.5; // 50% improvement
+        const revenueIncrease = (budget * (improvedConversion - conversion) / 100) * aov;
+        const annualSavings = revenueIncrease * 12;
+        const roi = budget > 0 ? (annualSavings / (budget * 12)).toFixed(1) : 0;
+
+        // Update results
+        const results = form.closest('section').querySelector('[data-calculator-results]');
+        if (results) {
+            results.classList.remove('hidden');
+            results.querySelector('[data-result-revenue]').textContent = '$' + revenueIncrease.toLocaleString();
+            results.querySelector('[data-result-savings]').textContent = '$' + annualSavings.toLocaleString();
+            results.querySelector('[data-result-conversion]').textContent = improvedConversion.toFixed(1) + '%';
+            results.querySelector('[data-result-roi]').textContent = roi + 'x';
+        }
+    });
+});
+
+// Team slider
+document.querySelectorAll('[data-team-slider]').forEach(slider => {
+    slider.addEventListener('input', function() {
+        const size = this.value;
+        const sizeDisplay = this.closest('section').querySelector('[data-team-size]');
+        const savingsDisplay = this.closest('section').querySelector('[data-savings-result]');
+
+        if (sizeDisplay) sizeDisplay.textContent = size + ' people';
+        if (savingsDisplay) savingsDisplay.textContent = '$' + (size * 250).toLocaleString();
+    });
+});
+</script>

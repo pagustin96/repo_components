@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Landing Components Library</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'JetBrains Mono', monospace; }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Code blocks */
+        pre {
+            background: #1e293b;
+            border-radius: 0.75rem;
+            overflow-x: auto;
+        }
+        pre code {
+            color: #e2e8f0;
+            font-size: 0.875rem;
+            line-height: 1.7;
+        }
+
+        /* Inline code */
+        :not(pre) > code {
+            background: #f1f5f9;
+            padding: 0.125rem 0.375rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+            color: #e11d48;
+        }
+
+        /* Sidebar active state */
+        .docs-nav-link.active {
+            background: #eef2ff;
+            color: #4f46e5;
+            border-left-color: #4f46e5;
+        }
+
+        /* Table styles */
+        table { border-collapse: collapse; width: 100%; }
+        th { background: #f8fafc; font-weight: 600; text-align: left; }
+        th, td { padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; }
+        tr:hover { background: #f8fafc; }
+
+        /* Anchor offset for fixed header */
+        section[id] { scroll-margin-top: 6rem; }
+
+        /* Copy button */
+        .copy-btn {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            padding: 0.5rem;
+            background: #334155;
+            border: none;
+            border-radius: 0.375rem;
+            color: #94a3b8;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+        .code-block:hover .copy-btn { opacity: 1; }
+        .copy-btn:hover { background: #475569; color: #fff; }
+        .copy-btn.copied { color: #22c55e; }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-lg border-b border-gray-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-8">
+                    <a href="index.html" class="flex items-center gap-3">
+                        <div class="w-8 h-8 bg-gradient-to-br from-brand-500 to-brand-700 rounded-lg flex items-center justify-center">
+                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/>
+                            </svg>
+                        </div>
+                        <span class="font-bold text-gray-900">Landing Components</span>
+                    </a>
+                    <nav class="hidden md:flex items-center gap-6">
+                        <a href="index.html" class="text-sm text-gray-600 hover:text-gray-900">Components</a>
+                        <a href="docs.html" class="text-sm font-medium text-brand-600">Documentation</a>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com" target="_blank" class="text-gray-500 hover:text-gray-900">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                    <a href="index.html" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition-colors">
+                        Browse Components
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="pt-16 flex">
+        <!-- Sidebar -->
+        <aside class="hidden lg:block fixed left-0 top-16 bottom-0 w-64 border-r border-gray-200 overflow-y-auto">
+            <nav class="p-6 space-y-8">
+                <div>
+                    <h5 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Getting Started</h5>
+                    <ul class="space-y-1">
+                        <li><a href="#introduction" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Introduction</a></li>
+                        <li><a href="#installation" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Installation</a></li>
+                        <li><a href="#quick-start" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Quick Start</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Usage</h5>
+                    <ul class="space-y-1">
+                        <li><a href="#project-structure" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Project Structure</a></li>
+                        <li><a href="#using-components" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Using Components</a></li>
+                        <li><a href="#customization" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Customization</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Reference</h5>
+                    <ul class="space-y-1">
+                        <li><a href="#components-list" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Components List</a></li>
+                        <li><a href="#css-variables" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">CSS Variables</a></li>
+                        <li><a href="#utility-classes" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Utility Classes</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Resources</h5>
+                    <ul class="space-y-1">
+                        <li><a href="#funnels" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Complete Funnels</a></li>
+                        <li><a href="#scripts" class="docs-nav-link block px-3 py-2 text-sm text-gray-600 hover:text-gray-900 border-l-2 border-transparent hover:border-gray-300 transition-colors">Automation Scripts</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 lg:ml-64 min-h-screen">
+            <div class="max-w-4xl mx-auto px-6 py-12">
+
+                <!-- Hero -->
+                <div class="mb-16">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-brand-100 text-brand-700 text-sm font-medium rounded-full mb-4">
+                        <span class="w-2 h-2 bg-brand-500 rounded-full"></span>
+                        v1.0.0
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">Documentation</h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">
+                        Everything you need to build stunning landing pages with our component library.
+                    </p>
+                </div>
+
+                <!-- Introduction -->
+                <section id="introduction" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        Introduction
+                    </h2>
+                    <div class="prose prose-gray max-w-none">
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Landing Components Library is a comprehensive collection of <strong>110+ production-ready HTML components</strong> designed specifically for landing pages, service pages, and sales funnels. Built with modern technologies and best practices.
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-5 text-center">
+                                <div class="text-3xl font-bold text-blue-600 mb-1">110+</div>
+                                <div class="text-sm text-blue-700">Components</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-5 text-center">
+                                <div class="text-3xl font-bold text-purple-600 mb-1">13</div>
+                                <div class="text-sm text-purple-700">Complete Pages</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-5 text-center">
+                                <div class="text-3xl font-bold text-green-600 mb-1">22</div>
+                                <div class="text-sm text-green-700">Categories</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-xl p-5 text-center">
+                                <div class="text-3xl font-bold text-amber-600 mb-1">4</div>
+                                <div class="text-sm text-amber-700">Funnel Templates</div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-semibold text-gray-900 mb-3">Key Features</h3>
+                        <ul class="space-y-3 mb-6">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-600"><strong class="text-gray-900">Mobile-First Design</strong> — Responsive components that look great on all devices</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-600"><strong class="text-gray-900">Tailwind CSS</strong> — Built with utility-first CSS for easy customization</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-600"><strong class="text-gray-900">Django Ready</strong> — Template includes for seamless Django integration</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="text-gray-600"><strong class="text-gray-900">Zero Dependencies</strong> — Vanilla JavaScript, no heavy frameworks required</span>
+                            </li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- Installation -->
+                <section id="installation" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        </span>
+                        Installation
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">1. Clone the repository</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>git clone https://github.com/your-repo/landing-components.git
+cd landing-components</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">2. Install dependencies</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>npm install</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">3. Build CSS</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code># One-time build
+npm run build
+
+# Watch for changes (development)
+npm run watch</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-3">4. Start development server</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>python3 scripts/serve.py
+
+# Opens http://localhost:8000/demo/</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Start -->
+                <section id="quick-start" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </span>
+                        Quick Start
+                    </h2>
+
+                    <div class="bg-gradient-to-r from-brand-50 to-purple-50 rounded-2xl p-6 mb-6">
+                        <p class="text-gray-700">
+                            Get a landing page running in under 5 minutes by combining components from our library.
+                        </p>
+                    </div>
+
+                    <div class="code-block relative mb-6">
+                        <pre class="p-4"><code class="language-django">{% extends "templates/base.html" %}
+
+{% block content %}
+    {# Hero Section #}
+    {% include "components/heroes/hero-centered.html" %}
+
+    {# Features #}
+    {% include "components/features/features-grid-3col.html" %}
+
+    {# Testimonials #}
+    {% include "components/testimonials/testimonials-carousel.html" %}
+
+    {# Pricing #}
+    {% include "components/pricing/pricing-cards.html" %}
+
+    {# CTA #}
+    {% include "components/cta/cta-simple.html" %}
+{% endblock %}</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Project Structure -->
+                <section id="project-structure" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                        </span>
+                        Project Structure
+                    </h2>
+
+                    <div class="code-block relative">
+                        <pre class="p-4 text-sm"><code>landing-components/
+├── assets/
+│   ├── css/
+│   │   ├── input.css        # Tailwind source
+│   │   ├── output.css       # Compiled CSS
+│   │   └── variables.css    # CSS custom properties
+│   └── js/
+│       └── main.js          # Vanilla JavaScript
+├── components/
+│   ├── navigation/          # 7 navbar components
+│   ├── heroes/              # 10 hero sections
+│   ├── features/            # 8 feature layouts
+│   ├── testimonials/        # 5 testimonial styles
+│   ├── cta/                 # 6 call-to-action sections
+│   ├── forms/               # 5 form components
+│   ├── pricing/             # 4 pricing tables
+│   ├── teams/               # 3 team sections
+│   ├── stats/               # 3 statistics displays
+│   ├── content/             # 5 content blocks
+│   ├── footers/             # 4 footer layouts
+│   └── funnels/             # 57 funnel components
+│       ├── landing-pages/
+│       ├── sales-pages/
+│       ├── checkout/
+│       ├── upsells/
+│       ├── thank-you/
+│       ├── scarcity/
+│       ├── social-proof/
+│       └── lead-magnets/
+├── templates/
+│   ├── base.html            # Base template
+│   └── complete-funnels/    # 4 complete funnel templates
+├── demo/                    # Demo & documentation
+└── scripts/                 # Automation tools</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Using Components -->
+                <section id="using-components" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/></svg>
+                        </span>
+                        Using Components
+                    </h2>
+
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Django Template Include</h3>
+                            <p class="text-gray-600 mb-4">Include components directly in your Django templates:</p>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>{% include "components/heroes/hero-centered.html" %}</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Pass Context Variables</h3>
+                            <p class="text-gray-600 mb-4">Customize components with Django context:</p>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>{% include "components/heroes/hero-centered.html" with
+    title="Your Custom Title"
+    subtitle="Your custom subtitle text"
+    cta_text="Get Started"
+    cta_url="/signup/"
+%}</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <h3 class="font-semibold text-gray-900 mb-2">Static HTML</h3>
+                            <p class="text-gray-600 mb-4">Copy component HTML directly for static sites:</p>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>&lt;!-- Just copy the component HTML into your page --&gt;
+&lt;section class="relative min-h-[90vh] flex items-center..."&gt;
+    ...
+&lt;/section&gt;</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customization -->
+                <section id="customization" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-pink-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </span>
+                        Customization
+                    </h2>
+
+                    <p class="text-gray-600 mb-6">
+                        Customize the look and feel using CSS variables in <code>assets/css/variables.css</code>:
+                    </p>
+
+                    <div class="code-block relative">
+                        <pre class="p-4"><code>:root {
+    /* Colors */
+    --color-primary: #3b82f6;
+    --color-primary-dark: #2563eb;
+    --color-secondary: #64748b;
+    --color-accent: #f59e0b;
+    --color-success: #22c55e;
+    --color-error: #ef4444;
+    --color-background: #ffffff;
+    --color-surface: #f8fafc;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+
+    /* Typography */
+    --font-family: 'Inter', sans-serif;
+    --font-size-base: 1rem;
+
+    /* Spacing */
+    --spacing-section: 5rem;
+    --spacing-component: 2rem;
+
+    /* Borders */
+    --border-radius: 0.5rem;
+    --border-color: #e2e8f0;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+}</code></pre>
+                        <button class="copy-btn" onclick="copyCode(this)">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Components List -->
+                <section id="components-list" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-cyan-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        </span>
+                        Components List
+                    </h2>
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <!-- Core Components -->
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                            <div class="bg-gray-50 px-5 py-3 border-b border-gray-200">
+                                <h3 class="font-semibold text-gray-900">Core Components</h3>
+                            </div>
+                            <div class="p-5">
+                                <table class="w-full text-sm">
+                                    <tbody>
+                                        <tr><td class="py-1.5 text-gray-600">Navigation</td><td class="py-1.5 text-right font-medium">7</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Heroes</td><td class="py-1.5 text-right font-medium">10</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Features</td><td class="py-1.5 text-right font-medium">8</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Testimonials</td><td class="py-1.5 text-right font-medium">5</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">CTA</td><td class="py-1.5 text-right font-medium">6</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Forms</td><td class="py-1.5 text-right font-medium">5</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Pricing</td><td class="py-1.5 text-right font-medium">4</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Teams</td><td class="py-1.5 text-right font-medium">3</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Stats</td><td class="py-1.5 text-right font-medium">3</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Content</td><td class="py-1.5 text-right font-medium">5</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Footers</td><td class="py-1.5 text-right font-medium">4</td></tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="border-t border-gray-200"><td class="py-2 font-semibold">Total</td><td class="py-2 text-right font-bold text-brand-600">60</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Funnel Components -->
+                        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+                            <div class="bg-gray-50 px-5 py-3 border-b border-gray-200">
+                                <h3 class="font-semibold text-gray-900">Funnel Components</h3>
+                            </div>
+                            <div class="p-5">
+                                <table class="w-full text-sm">
+                                    <tbody>
+                                        <tr><td class="py-1.5 text-gray-600">Landing Pages</td><td class="py-1.5 text-right font-medium">6</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Sales Pages</td><td class="py-1.5 text-right font-medium">6</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Checkout</td><td class="py-1.5 text-right font-medium">11</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Upsells</td><td class="py-1.5 text-right font-medium">6</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Thank You</td><td class="py-1.5 text-right font-medium">5</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Scarcity</td><td class="py-1.5 text-right font-medium">8</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Social Proof</td><td class="py-1.5 text-right font-medium">10</td></tr>
+                                        <tr><td class="py-1.5 text-gray-600">Lead Magnets</td><td class="py-1.5 text-right font-medium">5</td></tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="border-t border-gray-200"><td class="py-2 font-semibold">Total</td><td class="py-2 text-right font-bold text-brand-600">57</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CSS Variables -->
+                <section id="css-variables" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+                        </span>
+                        CSS Variables
+                    </h2>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr>
+                                    <th class="text-left">Variable</th>
+                                    <th class="text-left">Default</th>
+                                    <th class="text-left">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>--color-primary</code></td><td><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-blue-500"></span>#3b82f6</span></td><td class="text-gray-600">Primary brand color</td></tr>
+                                <tr><td><code>--color-primary-dark</code></td><td><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-blue-600"></span>#2563eb</span></td><td class="text-gray-600">Darker primary for hover</td></tr>
+                                <tr><td><code>--color-accent</code></td><td><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-amber-500"></span>#f59e0b</span></td><td class="text-gray-600">Accent/highlight color</td></tr>
+                                <tr><td><code>--color-success</code></td><td><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-green-500"></span>#22c55e</span></td><td class="text-gray-600">Success states</td></tr>
+                                <tr><td><code>--color-error</code></td><td><span class="inline-flex items-center gap-2"><span class="w-4 h-4 rounded bg-red-500"></span>#ef4444</span></td><td class="text-gray-600">Error states</td></tr>
+                                <tr><td><code>--border-radius</code></td><td>0.5rem</td><td class="text-gray-600">Default border radius</td></tr>
+                                <tr><td><code>--spacing-section</code></td><td>5rem</td><td class="text-gray-600">Vertical section padding</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Utility Classes -->
+                <section id="utility-classes" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-teal-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                        </span>
+                        Utility Classes
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h3 class="font-semibold text-gray-900 mb-3">Buttons</h3>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium">.btn-primary</span>
+                                <span class="px-4 py-2 bg-gray-100 text-gray-900 rounded-lg text-sm font-medium">.btn-secondary</span>
+                                <span class="px-4 py-2 border-2 border-gray-200 rounded-lg text-sm font-medium">.btn-outline</span>
+                                <span class="px-4 py-2 text-gray-600 rounded-lg text-sm font-medium">.btn-ghost</span>
+                            </div>
+                            <code class="text-sm">.btn .btn-primary .btn-lg</code>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h3 class="font-semibold text-gray-900 mb-3">Container</h3>
+                            <code class="text-sm">.container-custom</code>
+                            <p class="text-gray-600 text-sm mt-2">Max-width 1280px with responsive padding</p>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h3 class="font-semibold text-gray-900 mb-3">Text Gradient</h3>
+                            <span class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">.text-gradient</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Complete Funnels -->
+                <section id="funnels" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-rose-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        </span>
+                        Complete Funnels
+                    </h2>
+
+                    <p class="text-gray-600 mb-6">Pre-built multi-page funnel templates ready to customize:</p>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-brand-500 hover:shadow-md transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Webinar Funnel</h3>
+                                    <p class="text-sm text-gray-500">3 pages</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">Landing → Registration → Thank You</p>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-brand-500 hover:shadow-md transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Lead Magnet Funnel</h3>
+                                    <p class="text-sm text-gray-500">2 pages</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">Landing → Download + Upsell</p>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-brand-500 hover:shadow-md transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Consultation Funnel</h3>
+                                    <p class="text-sm text-gray-500">3 pages</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">Application → Calendar → Confirmation</p>
+                        </div>
+
+                        <div class="border border-gray-200 rounded-xl p-5 hover:border-brand-500 hover:shadow-md transition-all">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="font-semibold text-gray-900">Product Funnel</h3>
+                                    <p class="text-sm text-gray-500">5 pages</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">Landing → Sales → Checkout → Upsell → Thank You</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scripts -->
+                <section id="scripts" class="mb-16">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-3">
+                        <span class="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center">
+                            <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        </span>
+                        Automation Scripts
+                    </h2>
+
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h3 class="font-semibold text-gray-900 mb-2">Development Server</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code>python3 scripts/serve.py [port]
+
+# Default: http://localhost:8000/demo/</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-xl p-5">
+                            <h3 class="font-semibold text-gray-900 mb-2">Generate Screenshots</h3>
+                            <div class="code-block relative">
+                                <pre class="p-4"><code># Install dependencies
+pip install -r scripts/requirements.txt
+playwright install chromium
+
+# Generate screenshots
+python3 scripts/generate_screenshots.py</code></pre>
+                                <button class="copy-btn" onclick="copyCode(this)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer -->
+                <footer class="border-t border-gray-200 pt-8 mt-16">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-sm text-gray-500">
+                            Landing Components Library &copy; 2024. MIT License.
+                        </p>
+                        <div class="flex items-center gap-4">
+                            <a href="index.html" class="text-sm text-gray-500 hover:text-gray-900">Components</a>
+                            <a href="https://github.com" class="text-sm text-gray-500 hover:text-gray-900">GitHub</a>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Copy code function
+        function copyCode(btn) {
+            const codeBlock = btn.closest('.code-block');
+            const code = codeBlock.querySelector('code').textContent;
+
+            navigator.clipboard.writeText(code).then(() => {
+                btn.classList.add('copied');
+                btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>';
+
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>';
+                }, 2000);
+            });
+        }
+
+        // Highlight active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.docs-nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

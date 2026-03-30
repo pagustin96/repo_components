@@ -1,0 +1,674 @@
+{% extends "templates/base.html" %}
+
+{% block title %}The Complete Business Growth System{% endblock %}
+
+{% block content %}
+<!-- Sticky CTA Bar (appears on scroll) -->
+<div id="stickyBar" class="fixed top-0 left-0 right-0 bg-primary-600 text-white py-3 transform -translate-y-full transition-transform duration-300 z-50">
+    <div class="container-custom flex items-center justify-between">
+        <span class="font-medium hidden sm:block">Get 50% OFF - Limited Time Only!</span>
+        <div class="flex items-center gap-4">
+            <span class="text-primary-200">Regular: <s>$997</s></span>
+            <span class="text-xl font-bold">$497</span>
+            <a href="3-checkout.html" class="btn bg-white text-primary-700 hover:bg-gray-100 btn-sm">Buy Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="py-20 bg-gradient-to-br from-gray-50 to-white">
+    <div class="container-custom">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block px-4 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium mb-4">Limited Time - 50% OFF</span>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+                    The Complete Business Growth System
+                </h1>
+                <p class="text-xl text-gray-600 mb-8">
+                    Everything you need to 10X your business in the next 90 days. Training, templates, tools, and a community of 10,000+ entrepreneurs.
+                </p>
+                <div class="flex flex-wrap gap-4 mb-8">
+                    <a href="3-checkout.html" class="btn btn-primary btn-lg">
+                        Get Instant Access - $497
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <span class="flex items-center gap-2 text-gray-500">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        30-Day Money Back Guarantee
+                    </span>
+                </div>
+                <div class="flex items-center gap-4 text-sm text-gray-500">
+                    <div class="flex -space-x-2">
+                        <div class="w-8 h-8 rounded-full bg-gray-300 border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-gray-400 border-2 border-white"></div>
+                        <div class="w-8 h-8 rounded-full bg-gray-500 border-2 border-white"></div>
+                    </div>
+                    <span><strong class="text-gray-900">10,847</strong> entrepreneurs already enrolled</span>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="aspect-video bg-gray-900 rounded-2xl shadow-2xl flex items-center justify-center cursor-pointer group" data-modal-trigger="video-modal">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-primary-600/20 to-transparent rounded-2xl"></div>
+                    <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-8 h-8 text-primary-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-yellow-400 text-yellow-900 px-4 py-2 rounded-lg font-bold transform rotate-3">
+                    Watch Free Training
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The Problem Section -->
+<section class="py-20 bg-red-50">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto text-center">
+            <span class="inline-block px-4 py-1 bg-red-100 text-red-700 rounded-full text-sm font-medium mb-4">The Problem</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">You're Working Harder Than Ever... But Still Not Seeing Results</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                Sound familiar? You've tried everything - courses, coaches, tools, strategies. Yet your business feels stuck. Revenue is flat. Growth has stalled. You're exhausted.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div class="bg-white rounded-xl p-6 border-l-4 border-red-500">
+                <h3 class="font-bold text-gray-900 mb-2">Information Overload</h3>
+                <p class="text-gray-600">Too many strategies, not enough clarity on what actually works for YOUR business.</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border-l-4 border-red-500">
+                <h3 class="font-bold text-gray-900 mb-2">No Clear System</h3>
+                <p class="text-gray-600">Piecing together random tactics instead of following a proven, step-by-step framework.</p>
+            </div>
+            <div class="bg-white rounded-xl p-6 border-l-4 border-red-500">
+                <h3 class="font-bold text-gray-900 mb-2">Doing It Alone</h3>
+                <p class="text-gray-600">No support system, no accountability, no one to ask when you're stuck.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- The Solution Section -->
+<section class="py-20 bg-white">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+            <span class="inline-block px-4 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-4">The Solution</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Introducing The Complete Business Growth System</h2>
+            <p class="text-xl text-gray-600">
+                A comprehensive, proven framework that takes you from overwhelmed to optimized in 90 days or less. Everything you need in one place.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div class="flex gap-4">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Step-by-Step Framework</h3>
+                    <p class="text-gray-600">No more guessing. Follow our proven roadmap that has generated $50M+ in revenue for our clients.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Done-For-You Templates</h3>
+                    <p class="text-gray-600">500+ templates for emails, landing pages, funnels, ads, and more. Just customize and deploy.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Expert Community</h3>
+                    <p class="text-gray-600">Get answers, feedback, and support from 10,000+ like-minded entrepreneurs 24/7.</p>
+                </div>
+            </div>
+            <div class="flex gap-4">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <svg class="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Weekly Live Coaching</h3>
+                    <p class="text-gray-600">Get your questions answered directly by our team of experts in weekly Q&A sessions.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Alternating -->
+<section class="py-20 bg-gray-50">
+    <div class="container-custom">
+        <div class="space-y-24">
+            <!-- Feature 1 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-4">Module 1</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Foundation & Strategy</h3>
+                    <p class="text-gray-600 mb-6">
+                        Build a rock-solid business foundation with clear positioning, irresistible offers, and a growth strategy tailored to your specific goals.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">12 in-depth video lessons</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Strategy workbook & templates</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Positioning framework</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gray-200 rounded-2xl aspect-video flex items-center justify-center">
+                    <span class="text-gray-500">Module Preview Image</span>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1 bg-gray-200 rounded-2xl aspect-video flex items-center justify-center">
+                    <span class="text-gray-500">Module Preview Image</span>
+                </div>
+                <div class="order-1 md:order-2">
+                    <span class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium mb-4">Module 2</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Traffic & Lead Generation</h3>
+                    <p class="text-gray-600 mb-6">
+                        Master the art of attracting your ideal customers with proven traffic strategies that work in 2024 and beyond.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Paid & organic traffic masterclass</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">50+ ad templates that convert</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Content calendar & scripts</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium mb-4">Module 3</span>
+                    <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mb-4">Sales & Conversion</h3>
+                    <p class="text-gray-600 mb-6">
+                        Turn leads into customers with high-converting funnels, email sequences, and sales systems that work on autopilot.
+                    </p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Complete funnel blueprints</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">100+ email swipe files</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-green-500 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span class="text-gray-700">Sales call scripts & training</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gray-200 rounded-2xl aspect-video flex items-center justify-center">
+                    <span class="text-gray-500">Module Preview Image</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Video Testimonials -->
+<section class="py-20 bg-white">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1 bg-yellow-100 text-yellow-700 rounded-full text-sm font-medium mb-4">Success Stories</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Real Results From Real People</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">See what our members have achieved using The Complete Business Growth System.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Video Testimonial 1 -->
+            <div class="bg-gray-50 rounded-2xl overflow-hidden">
+                <div class="aspect-video bg-gray-900 relative flex items-center justify-center cursor-pointer group">
+                    <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-primary-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold text-gray-900">James Wilson</p>
+                            <p class="text-sm text-gray-500">E-commerce Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"From $10K to $100K/month in just 6 months. The funnel templates alone saved me months of work."</p>
+                </div>
+            </div>
+
+            <!-- Video Testimonial 2 -->
+            <div class="bg-gray-50 rounded-2xl overflow-hidden">
+                <div class="aspect-video bg-gray-900 relative flex items-center justify-center cursor-pointer group">
+                    <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-primary-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Lisa Martinez</p>
+                            <p class="text-sm text-gray-500">Coach & Consultant</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The community support is incredible. I've made lifelong connections and found my first 5 clients through the network."</p>
+                </div>
+            </div>
+
+            <!-- Video Testimonial 3 -->
+            <div class="bg-gray-50 rounded-2xl overflow-hidden">
+                <div class="aspect-video bg-gray-900 relative flex items-center justify-center cursor-pointer group">
+                    <div class="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6 text-primary-600 ml-1" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <p class="font-semibold text-gray-900">David Kim</p>
+                            <p class="text-sm text-gray-500">SaaS Founder</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Doubled our conversion rate using the email sequences. The ROI was instant and massive."</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Case Studies -->
+<section class="py-20 bg-gray-900 text-white">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1 bg-primary-500/20 text-primary-300 rounded-full text-sm font-medium mb-4">Case Studies</span>
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Transformation Stories</h2>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">Before and after results from entrepreneurs just like you.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Case Study 1 -->
+            <div class="bg-gray-800 rounded-2xl p-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-gray-600 rounded-full"></div>
+                    <div>
+                        <p class="font-bold text-xl">Sarah's E-commerce Store</p>
+                        <p class="text-gray-400">Fashion & Lifestyle</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div class="bg-red-900/30 rounded-xl p-4 text-center">
+                        <p class="text-red-400 text-sm mb-1">BEFORE</p>
+                        <p class="text-2xl font-bold">$8,500/mo</p>
+                    </div>
+                    <div class="bg-green-900/30 rounded-xl p-4 text-center">
+                        <p class="text-green-400 text-sm mb-1">AFTER</p>
+                        <p class="text-2xl font-bold">$67,000/mo</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-4"><strong>Challenge:</strong> Stuck at $8K/month with low conversion rates and no clear marketing strategy.</p>
+                <p class="text-gray-300"><strong>Solution:</strong> Implemented our funnel system and email sequences, rebuilt her product positioning.</p>
+            </div>
+
+            <!-- Case Study 2 -->
+            <div class="bg-gray-800 rounded-2xl p-8">
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-16 h-16 bg-gray-600 rounded-full"></div>
+                    <div>
+                        <p class="font-bold text-xl">Mark's Consulting Business</p>
+                        <p class="text-gray-400">B2B Services</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-6 mb-6">
+                    <div class="bg-red-900/30 rounded-xl p-4 text-center">
+                        <p class="text-red-400 text-sm mb-1">BEFORE</p>
+                        <p class="text-2xl font-bold">3 clients</p>
+                    </div>
+                    <div class="bg-green-900/30 rounded-xl p-4 text-center">
+                        <p class="text-green-400 text-sm mb-1">AFTER</p>
+                        <p class="text-2xl font-bold">27 clients</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-4"><strong>Challenge:</strong> Struggling to find clients, relying solely on referrals with inconsistent income.</p>
+                <p class="text-gray-300"><strong>Solution:</strong> Used our lead generation and sales systems to build a predictable client pipeline.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-20 bg-white" id="pricing">
+    <div class="container-custom">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-4">Pricing</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Choose Your Path to Success</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Join thousands of entrepreneurs who have transformed their businesses.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Basic -->
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">Starter</h3>
+                <p class="text-gray-600 mb-6">Perfect for beginners</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-gray-900">$297</span>
+                    <span class="text-gray-500">/one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Core training modules
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        100+ templates
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Community access
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-400">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                        <s>Live coaching</s>
+                    </li>
+                </ul>
+                <a href="3-checkout.html" class="btn btn-outline btn-lg w-full">Get Started</a>
+            </div>
+
+            <!-- Pro - Featured -->
+            <div class="bg-primary-600 rounded-2xl p-8 text-white relative transform scale-105 shadow-xl">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-yellow-400 text-yellow-900 px-4 py-1 rounded-full text-sm font-bold">
+                    MOST POPULAR
+                </div>
+                <h3 class="text-xl font-bold mb-2">Professional</h3>
+                <p class="text-primary-200 mb-6">Best for serious growth</p>
+                <div class="mb-6">
+                    <span class="text-gray-300 line-through text-xl">$997</span>
+                    <span class="text-4xl font-bold ml-2">$497</span>
+                    <span class="text-primary-200">/one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Everything in Starter
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        500+ premium templates
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Weekly live coaching
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Priority support
+                    </li>
+                </ul>
+                <a href="3-checkout.html" class="btn bg-white text-primary-700 hover:bg-gray-100 btn-lg w-full">Get Started</a>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">VIP</h3>
+                <p class="text-gray-600 mb-6">For maximum results</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-gray-900">$1,497</span>
+                    <span class="text-gray-500">/one-time</span>
+                </div>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Everything in Pro
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        1-on-1 strategy session
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Done-for-you setup
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-600">
+                        <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                        Direct mentor access
+                    </li>
+                </ul>
+                <a href="3-checkout.html" class="btn btn-outline btn-lg w-full">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-20 bg-gray-50">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-block px-4 py-1 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-4">FAQ</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4" data-accordion="true" data-accordion-single="true">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">Who is this program for?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">This program is designed for entrepreneurs, business owners, coaches, consultants, and anyone looking to scale their business. Whether you're just starting out or already generating 6-7 figures, you'll find actionable strategies to take your business to the next level.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">How long do I have access?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">You get lifetime access to all the training, templates, and resources. Plus, you'll receive all future updates at no additional cost. Your community access is included for 12 months, with an option to renew annually.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">Is there a money-back guarantee?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">Yes! We offer a 30-day, no-questions-asked money-back guarantee. If you're not completely satisfied with the program, simply email us within 30 days and we'll refund your entire investment. No hoops to jump through.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">How much time do I need to invest?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">We recommend dedicating 5-10 hours per week to go through the training and implement the strategies. However, because of the templates and systems we provide, you can start seeing results much faster than trying to figure everything out on your own.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">What if I have questions during the program?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">You can get support through our private community where our team and fellow members answer questions daily. Professional and VIP members also get access to weekly live Q&A calls where you can ask questions directly to our expert coaches.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 6 -->
+                <div class="bg-white rounded-xl border border-gray-200" data-accordion-item>
+                    <button class="w-full px-6 py-4 text-left flex items-center justify-between" data-accordion-header>
+                        <span class="font-semibold text-gray-900">Do I need any special tools or software?</span>
+                        <svg class="w-5 h-5 text-gray-500 transition-transform" data-accordion-icon fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="px-6 pb-4 hidden" data-accordion-content>
+                        <p class="text-gray-600">Our templates are designed to work with popular tools you're probably already using (like Mailchimp, ConvertKit, Canva, etc.). We provide recommendations for tools at every budget level, including free alternatives.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Guarantee Section -->
+<section class="py-20 bg-white">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">30-Day Money-Back Guarantee</h2>
+            <p class="text-xl text-gray-600 mb-8">
+                We're so confident in the value you'll receive that we offer a full 30-day money-back guarantee. If you don't see results or aren't completely satisfied, just let us know and we'll refund every penny. No questions asked, no hoops to jump through.
+            </p>
+            <a href="3-checkout.html" class="btn btn-primary btn-lg">
+                Get Risk-Free Access Now
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-20 bg-primary-600 text-white">
+    <div class="container-custom text-center">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Business?</h2>
+        <p class="text-xl text-primary-100 mb-8 max-w-2xl mx-auto">
+            Join 10,000+ entrepreneurs who have already taken the leap. Your success story starts today.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="3-checkout.html" class="btn bg-white text-primary-700 hover:bg-gray-100 btn-lg">
+                Get Instant Access - $497
+            </a>
+            <span class="text-primary-200 text-sm">Regular price: $997</span>
+        </div>
+        <p class="text-primary-200 text-sm mt-6">30-day money-back guarantee. Secure checkout.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-12 bg-gray-900 text-gray-400">
+    <div class="container-custom">
+        <div class="grid md:grid-cols-4 gap-8 mb-8">
+            <div class="md:col-span-2">
+                <h3 class="text-white font-bold text-lg mb-4">Your Company</h3>
+                <p class="mb-4">Helping entrepreneurs build and scale successful businesses since 2015.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/></svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                    <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                    <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Legal</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Refund Policy</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 text-center">
+            <p>&copy; 2024 Your Company. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Sticky CTA Bar on scroll
+document.addEventListener('DOMContentLoaded', function() {
+    const stickyBar = document.getElementById('stickyBar');
+    const triggerPoint = 500;
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > triggerPoint) {
+            stickyBar.classList.remove('-translate-y-full');
+        } else {
+            stickyBar.classList.add('-translate-y-full');
+        }
+    });
+});
+</script>
+{% endblock %}

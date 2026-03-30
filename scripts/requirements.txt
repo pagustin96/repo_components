@@ -1,0 +1,10 @@
+# Python dependencies for automation scripts
+
+# Screenshot generation
+playwright>=1.40.0
+
+# HTTP server (built-in, but for reference)
+# http.server (included in Python 3)
+
+# Optional: Image optimization
+Pillow>=10.0.0

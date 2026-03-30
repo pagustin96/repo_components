@@ -1,0 +1,123 @@
+{% extends "templates/base.html" %}
+
+{% block title %}Choose Your Session Time{% endblock %}
+
+{% block content %}
+<!-- Progress Header -->
+<section class="py-8 bg-primary-600 text-white">
+    <div class="container-custom">
+        <div class="max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-sm text-primary-200">Step 2 of 2</span>
+                <span class="text-sm text-primary-200">Almost done!</span>
+            </div>
+            <div class="h-2 bg-primary-400 rounded-full overflow-hidden">
+                <div class="h-full bg-white rounded-full" style="width: 100%"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Calendar Section -->
+<section class="py-12 bg-white">
+    <div class="container-custom">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Application Received!</h1>
+                <p class="text-gray-600">Now, choose a time for your free strategy session.</p>
+            </div>
+
+            <!-- Calendar Placeholder -->
+            <div class="bg-gray-50 rounded-2xl p-8">
+                <h2 class="text-xl font-bold text-gray-900 mb-6 text-center">Select Your Preferred Time</h2>
+
+                <!-- Date Selection -->
+                <div class="mb-6">
+                    <p class="text-sm font-medium text-gray-700 mb-3">Choose a date:</p>
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                        <button class="flex-shrink-0 px-4 py-3 bg-white border-2 border-primary-500 rounded-xl text-center">
+                            <span class="block text-xs text-gray-500">Mon</span>
+                            <span class="block text-lg font-bold text-gray-900">29</span>
+                        </button>
+                        <button class="flex-shrink-0 px-4 py-3 bg-white border border-gray-200 rounded-xl text-center hover:border-primary-500">
+                            <span class="block text-xs text-gray-500">Tue</span>
+                            <span class="block text-lg font-bold text-gray-900">30</span>
+                        </button>
+                        <button class="flex-shrink-0 px-4 py-3 bg-white border border-gray-200 rounded-xl text-center hover:border-primary-500">
+                            <span class="block text-xs text-gray-500">Wed</span>
+                            <span class="block text-lg font-bold text-gray-900">31</span>
+                        </button>
+                        <button class="flex-shrink-0 px-4 py-3 bg-white border border-gray-200 rounded-xl text-center hover:border-primary-500">
+                            <span class="block text-xs text-gray-500">Thu</span>
+                            <span class="block text-lg font-bold text-gray-900">1</span>
+                        </button>
+                        <button class="flex-shrink-0 px-4 py-3 bg-white border border-gray-200 rounded-xl text-center hover:border-primary-500">
+                            <span class="block text-xs text-gray-500">Fri</span>
+                            <span class="block text-lg font-bold text-gray-900">2</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Time Selection -->
+                <div class="mb-6">
+                    <p class="text-sm font-medium text-gray-700 mb-3">Choose a time (EST):</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm hover:border-primary-500 hover:bg-primary-50">
+                            9:00 AM
+                        </button>
+                        <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm hover:border-primary-500 hover:bg-primary-50">
+                            10:00 AM
+                        </button>
+                        <button class="px-4 py-2 bg-primary-600 text-white border-2 border-primary-600 rounded-lg text-sm">
+                            11:00 AM
+                        </button>
+                        <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm hover:border-primary-500 hover:bg-primary-50">
+                            1:00 PM
+                        </button>
+                        <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm hover:border-primary-500 hover:bg-primary-50">
+                            2:00 PM
+                        </button>
+                        <button class="px-4 py-2 bg-white border border-gray-200 rounded-lg text-sm hover:border-primary-500 hover:bg-primary-50">
+                            3:00 PM
+                        </button>
+                    </div>
+                </div>
+
+                <a href="3-confirmation.html" class="btn btn-primary btn-lg w-full">
+                    Confirm Booking
+                </a>
+            </div>
+
+            <!-- What to Expect -->
+            <div class="mt-8 p-6 bg-blue-50 rounded-xl">
+                <h3 class="font-semibold text-blue-900 mb-3">What to Expect</h3>
+                <ul class="space-y-2 text-sm text-blue-800">
+                    <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>30-minute Zoom call with one of our expert consultants</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>We'll review your application beforehand to make the call valuable</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <svg class="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>You'll receive a confirmation email with the Zoom link</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

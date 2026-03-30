@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special One-Time Offer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(0.95); opacity: 1; }
+        }
+
+        .pulse-ring {
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+            20%, 40%, 60%, 80% { transform: translateX(2px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        .countdown-circle {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 min-h-screen">
+    <!-- Header -->
+    <header class="py-6">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl text-white">ProductName</span>
+                </div>
+
+                <!-- Special Offer Badge -->
+                <div class="bg-amber-500 text-amber-900 text-sm font-bold px-4 py-2 rounded-full animate-pulse">
+                    SPECIAL ONE-TIME OFFER
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Wait! Headline -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4">
+                Wait! <span class="text-amber-400">Your Order is Almost Complete...</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300">
+                But before you go, we have a special one-time offer <strong>just for you</strong>
+            </p>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="flex justify-center mb-8">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 inline-flex items-center gap-4">
+                <div class="text-center">
+                    <p class="text-amber-400 text-sm font-medium mb-2">This offer expires in:</p>
+                    <div class="flex items-center gap-3" id="countdown">
+                        <div class="bg-white/20 rounded-lg p-3 min-w-[60px]">
+                            <span id="minutes" class="text-3xl font-bold text-white">14</span>
+                            <p class="text-xs text-gray-300 mt-1">Minutes</p>
+                        </div>
+                        <span class="text-2xl font-bold text-white">:</span>
+                        <div class="bg-white/20 rounded-lg p-3 min-w-[60px]">
+                            <span id="seconds" class="text-3xl font-bold text-white">59</span>
+                            <p class="text-xs text-gray-300 mt-1">Seconds</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Circular Progress -->
+                <div class="relative w-20 h-20 hidden sm:block">
+                    <svg class="w-20 h-20" viewBox="0 0 36 36">
+                        <path class="text-white/20"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            fill="none"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                        <path id="progressCircle" class="countdown-circle text-amber-400 pulse-ring"
+                            stroke="currentColor"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            fill="none"
+                            stroke-dasharray="100, 100"
+                            d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Upsell Card -->
+        <div class="bg-white rounded-3xl shadow-2xl overflow-hidden mb-8">
+            <!-- Product Header -->
+            <div class="bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-6 h-6 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        <span class="text-white font-semibold">EXCLUSIVE UPGRADE</span>
+                    </div>
+                    <div class="bg-red-500 text-white text-sm font-bold px-3 py-1 rounded-full">
+                        SAVE 70%
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 lg:p-10">
+                <!-- Product Image and Info -->
+                <div class="lg:flex lg:items-start lg:gap-10">
+                    <!-- Image -->
+                    <div class="lg:w-2/5 mb-6 lg:mb-0">
+                        <div class="aspect-square bg-gradient-to-br from-purple-100 to-indigo-100 rounded-2xl overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" alt="Premium Package" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+
+                    <!-- Info -->
+                    <div class="lg:w-3/5">
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">
+                            Upgrade to Premium Lifetime Access
+                        </h2>
+
+                        <p class="text-gray-600 mb-6">
+                            Get <strong>everything we offer</strong> with our complete premium package. This includes all current and future updates, priority support, and exclusive members-only content.
+                        </p>
+
+                        <!-- Benefits -->
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-700"><strong>Lifetime updates</strong> - Never pay for updates again</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-700"><strong>Priority support</strong> - Get help within 24 hours</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-700"><strong>500+ additional templates</strong> ($499 value)</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-700"><strong>Private community access</strong> - Network with pros</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mt-0.5">
+                                    <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                </div>
+                                <p class="text-gray-700"><strong>1-on-1 onboarding call</strong> ($197 value)</p>
+                            </div>
+                        </div>
+
+                        <!-- Pricing -->
+                        <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <p class="text-sm text-gray-500 line-through">Regular Price: $497</p>
+                                    <p class="text-3xl font-bold text-gray-900">Today Only: <span class="text-green-600">$147</span></p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm text-gray-500">You Save</p>
+                                    <p class="text-2xl font-bold text-red-500">$350</p>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600">
+                                <svg class="w-4 h-4 inline text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                This is a <strong>one-time payment</strong> with no recurring charges.
+                            </p>
+                        </div>
+
+                        <!-- CTA Buttons -->
+                        <div class="space-y-4">
+                            <button onclick="addToOrder()" class="w-full py-4 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-bold text-lg rounded-xl transition-all transform hover:scale-[1.02] shadow-lg shadow-green-500/30 flex items-center justify-center gap-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Yes! Add Premium to My Order - Just $147
+                            </button>
+                            <a href="5-thank-you.html" class="block text-center text-gray-500 hover:text-gray-700 text-sm py-2">
+                                No thanks, I don't want lifetime access. Skip this offer.
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 sm:p-8 mb-8">
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer" class="w-20 h-20 rounded-full border-4 border-white/30">
+                <div>
+                    <div class="flex items-center gap-1 mb-3">
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <blockquote class="text-white text-lg italic mb-3">
+                        "I almost skipped this upgrade, but I'm SO glad I didn't. The lifetime updates alone have been worth 10x what I paid. This is a no-brainer."
+                    </blockquote>
+                    <p class="text-gray-300">
+                        <strong class="text-white">Michael Chen</strong> - Founder, TechStartup Inc.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- What You Get Section -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 mb-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-6 text-center">Everything Included in Premium:</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">500+ Premium Templates</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">Lifetime Updates</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">Priority Support</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">Private Community</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">1-on-1 Onboarding Call</span>
+                </div>
+                <div class="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
+                    <svg class="w-6 h-6 text-green-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="text-gray-700">Exclusive Bonuses</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="flex flex-wrap justify-center items-center gap-6 mb-8">
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span class="text-sm">Secure Payment</span>
+            </div>
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span class="text-sm">Instant Access</span>
+            </div>
+            <div class="flex items-center gap-2 text-white/70">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+                </svg>
+                <span class="text-sm">30-Day Guarantee</span>
+            </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="text-center">
+            <button onclick="addToOrder()" class="inline-flex items-center gap-2 py-4 px-8 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-lg rounded-xl transition-all transform hover:scale-105 shadow-lg shadow-amber-500/30">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+                Upgrade Now - Only $147
+            </button>
+            <p class="text-gray-400 text-sm mt-4">
+                This offer will not be shown again after you leave this page.
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-400 text-sm">
+                <p>&copy; 2026 ProductName. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-white">Terms</a>
+                    <a href="#" class="hover:text-white">Privacy</a>
+                    <a href="#" class="hover:text-white">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        let totalSeconds = 15 * 60; // 15 minutes
+        const totalTime = totalSeconds;
+
+        function updateCountdown() {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Update circular progress
+            const progress = (totalSeconds / totalTime) * 100;
+            document.getElementById('progressCircle').style.strokeDasharray = `${progress}, 100`;
+
+            if (totalSeconds > 0) {
+                totalSeconds--;
+            } else {
+                // Timer expired - redirect to thank you
+                window.location.href = '5-thank-you.html';
+            }
+        }
+
+        // Start countdown
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Add to order
+        function addToOrder() {
+            const btn = event.target.closest('button');
+            const originalContent = btn.innerHTML;
+
+            // Show loading
+            btn.innerHTML = '<svg class="animate-spin w-6 h-6" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Adding to order...';
+            btn.disabled = true;
+
+            // Simulate processing and redirect
+            setTimeout(() => {
+                window.location.href = '5-thank-you.html?upgraded=true';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>

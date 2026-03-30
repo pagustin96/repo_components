@@ -1,0 +1,189 @@
+<!-- Pricing Toggle - Monthly/Annual toggle with pricing cards -->
+<section class="section bg-white">
+    <div class="container-custom">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+                Choose Your Plan
+            </h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-8">
+                Start free, upgrade when you're ready. No hidden fees.
+            </p>
+
+            <!-- Billing Toggle -->
+            <div class="inline-flex items-center gap-4 p-1 bg-gray-100 rounded-full" data-pricing-toggle>
+                <button type="button" class="px-6 py-2 rounded-full text-sm font-medium bg-white text-gray-900 shadow-sm" data-toggle-option="monthly">
+                    Monthly
+                </button>
+                <button type="button" class="px-6 py-2 rounded-full text-sm font-medium text-gray-600 hover:text-gray-900" data-toggle-option="annual">
+                    Annual <span class="text-green-600 text-xs">Save 20%</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Free Plan -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-1">Free</h3>
+                <p class="text-sm text-gray-600 mb-4">For individuals getting started</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-gray-900">$0</span>
+                    <span class="text-gray-600">/month</span>
+                </div>
+                <a href="#" class="btn btn-secondary w-full mb-6">Get Started Free</a>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        1 project
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        500 MB storage
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Community support
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="bg-primary-600 rounded-2xl p-8 relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span class="bg-yellow-400 text-yellow-900 text-xs font-semibold px-3 py-1 rounded-full">
+                        Most Popular
+                    </span>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-1">Pro</h3>
+                <p class="text-sm text-primary-100 mb-4">For professionals and small teams</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-white" data-price-monthly="19" data-price-annual="15">$19</span>
+                    <span class="text-primary-100">/month</span>
+                    <div class="text-sm text-primary-200 mt-1 hidden" data-annual-note>Billed annually ($180/year)</div>
+                </div>
+                <a href="#" class="btn w-full bg-white text-primary-600 hover:bg-gray-100 mb-6">Start Free Trial</a>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2 text-white">
+                        <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Unlimited projects
+                    </li>
+                    <li class="flex items-center gap-2 text-white">
+                        <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        50 GB storage
+                    </li>
+                    <li class="flex items-center gap-2 text-white">
+                        <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Priority support
+                    </li>
+                    <li class="flex items-center gap-2 text-white">
+                        <svg class="w-4 h-4 text-green-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Advanced analytics
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Team Plan -->
+            <div class="bg-white border border-gray-200 rounded-2xl p-8">
+                <h3 class="text-lg font-semibold text-gray-900 mb-1">Team</h3>
+                <p class="text-sm text-gray-600 mb-4">For growing teams and businesses</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-gray-900" data-price-monthly="49" data-price-annual="39">$49</span>
+                    <span class="text-gray-600">/month</span>
+                    <div class="text-sm text-gray-500 mt-1 hidden" data-annual-note>Billed annually ($468/year)</div>
+                </div>
+                <a href="#" class="btn btn-secondary w-full mb-6">Start Free Trial</a>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Everything in Pro
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        200 GB storage
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Team collaboration
+                    </li>
+                    <li class="flex items-center gap-2 text-gray-700">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Admin controls
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Money Back -->
+        <div class="text-center mt-12">
+            <div class="inline-flex items-center gap-2 text-gray-600">
+                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                30-day money-back guarantee. No questions asked.
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Pricing toggle functionality
+    (function() {
+        const toggle = document.querySelector('[data-pricing-toggle]');
+        if (!toggle) return;
+
+        const monthlyBtn = toggle.querySelector('[data-toggle-option="monthly"]');
+        const annualBtn = toggle.querySelector('[data-toggle-option="annual"]');
+        const prices = document.querySelectorAll('[data-price-monthly]');
+        const annualNotes = document.querySelectorAll('[data-annual-note]');
+
+        function setActive(option) {
+            if (option === 'monthly') {
+                monthlyBtn.classList.add('bg-white', 'text-gray-900', 'shadow-sm');
+                monthlyBtn.classList.remove('text-gray-600');
+                annualBtn.classList.remove('bg-white', 'text-gray-900', 'shadow-sm');
+                annualBtn.classList.add('text-gray-600');
+
+                prices.forEach(el => {
+                    el.textContent = '$' + el.dataset.priceMonthly;
+                });
+                annualNotes.forEach(el => el.classList.add('hidden'));
+            } else {
+                annualBtn.classList.add('bg-white', 'text-gray-900', 'shadow-sm');
+                annualBtn.classList.remove('text-gray-600');
+                monthlyBtn.classList.remove('bg-white', 'text-gray-900', 'shadow-sm');
+                monthlyBtn.classList.add('text-gray-600');
+
+                prices.forEach(el => {
+                    el.textContent = '$' + el.dataset.priceAnnual;
+                });
+                annualNotes.forEach(el => el.classList.remove('hidden'));
+            }
+        }
+
+        monthlyBtn.addEventListener('click', () => setActive('monthly'));
+        annualBtn.addEventListener('click', () => setActive('annual'));
+    })();
+</script>

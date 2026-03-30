@@ -1,0 +1,50 @@
+<!-- Countdown Inline - Inline countdown timer -->
+
+<!-- Bar Style -->
+<div class="bg-red-600 text-white py-3">
+    <div class="container-custom">
+        <div class="flex items-center justify-center gap-4 text-center">
+            <span class="font-semibold">Flash Sale Ends In:</span>
+            <div class="flex items-center gap-2 font-mono" data-countdown="2025-12-31T23:59:59">
+                <span class="bg-red-700 px-2 py-1 rounded" data-countdown-hours>00</span>
+                <span>:</span>
+                <span class="bg-red-700 px-2 py-1 rounded" data-countdown-minutes>00</span>
+                <span>:</span>
+                <span class="bg-red-700 px-2 py-1 rounded" data-countdown-seconds>00</span>
+            </div>
+            <a href="#" class="btn btn-sm bg-white text-red-600 hover:bg-gray-100">Shop Now</a>
+        </div>
+    </div>
+</div>
+
+<!-- Compact Inline -->
+<div class="inline-flex items-center gap-3 px-4 py-2 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+    </svg>
+    <span>Offer expires in</span>
+    <span class="font-mono font-bold" data-countdown-simple>23:59:59</span>
+</div>
+
+<!-- Card Style -->
+<div class="bg-gray-900 text-white rounded-xl p-6 text-center">
+    <p class="text-sm text-gray-400 mb-2">Special pricing ends in</p>
+    <div class="flex justify-center gap-4" data-countdown="2025-12-31T23:59:59">
+        <div class="bg-gray-800 rounded-lg p-3 min-w-[60px]">
+            <div class="text-2xl font-bold" data-countdown-days>00</div>
+            <div class="text-xs text-gray-400">Days</div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 min-w-[60px]">
+            <div class="text-2xl font-bold" data-countdown-hours>00</div>
+            <div class="text-xs text-gray-400">Hours</div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 min-w-[60px]">
+            <div class="text-2xl font-bold" data-countdown-minutes>00</div>
+            <div class="text-xs text-gray-400">Mins</div>
+        </div>
+        <div class="bg-gray-800 rounded-lg p-3 min-w-[60px]">
+            <div class="text-2xl font-bold" data-countdown-seconds>00</div>
+            <div class="text-xs text-gray-400">Secs</div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+
+        /* Custom component styles */
+        .container-custom {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container-custom { padding: 0 1.5rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .container-custom { padding: 0 2rem; }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-outline:hover {
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: #64748b;
+        }
+
+        .btn-ghost:hover {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .btn-lg {
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+
+        /* Text gradient */
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Rating */
+        .rating {
+            display: flex;
+            color: #f59e0b;
+        }
+
+        /* Form inputs */
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* Toolbar styles */
+        .preview-toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #1e293b;
+            color: white;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            height: 44px;
+        }
+
+        .preview-toolbar a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.8125rem;
+        }
+
+        .preview-toolbar a:hover {
+            color: white;
+        }
+
+        .preview-title {
+            font-weight: 600;
+            font-size: 0.8125rem;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 0.375rem;
+        }
+
+        .preview-btn {
+            padding: 0.375rem 0.625rem;
+            background: #334155;
+            border: none;
+            border-radius: 0.375rem;
+            color: white;
+            font-size: 0.6875rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .preview-btn:hover {
+            background: #475569;
+        }
+
+        .preview-btn.active {
+            background: #3b82f6;
+        }
+
+        .preview-content {
+            padding-top: 44px;
+        }
+
+        /* Viewport simulation */
+        .viewport-mobile .preview-content {
+            max-width: 375px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 0 1px #e2e8f0;
+        }
+
+        .viewport-tablet .preview-content {
+            max-width: 768px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 0 0 1px #e2e8f0;
+        }
+
+        /* Adjust hero sections that use vh */
+        .preview-content section:first-child {
+            min-height: calc(100vh - 44px) !important;
+        }
+
+        /* Custom animations */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInFromRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .animate-marquee {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        .animate-gradient {
+            background-size: 200% 200%;
+            animation: gradient 3s ease infinite;
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .animate-slideIn {
+            animation: slideInFromRight 0.5s ease-out;
+        }
+
+        /* No component message */
+        .no-component {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            color: #64748b;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .no-component h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-component p {
+            margin-bottom: 1.5rem;
+        }
+
+        .no-component code {
+            background: #f1f5f9;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Toolbar -->
+    <div class="preview-toolbar">
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <a href="index.html">&larr; Back to Demo</a>
+            <span class="preview-title" id="componentTitle">Component Preview</span>
+        </div>
+        <div class="preview-actions">
+            <button class="preview-btn active" onclick="setViewport('desktop')" id="btn-desktop">Desktop</button>
+            <button class="preview-btn" onclick="setViewport('tablet')" id="btn-tablet">Tablet</button>
+            <button class="preview-btn" onclick="setViewport('mobile')" id="btn-mobile">Mobile</button>
+            <button class="preview-btn" onclick="copyCode()">Copy HTML</button>
+        </div>
+    </div>
+
+    <!-- Component Content -->
+    <div class="preview-content" id="previewContent">
+        <div class="no-component" id="noComponent">
+            <h2>No Component Selected</h2>
+            <p>Add a component path to the URL to preview it.</p>
+            <p>Example: <code>preview.html?component=../components/heroes/hero-centered.html</code></p>
+        </div>
+        <div id="componentContainer"></div>
+    </div>
+
+    <script>
+        let componentHTML = '';
+
+        // Get component from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const componentPath = urlParams.get('component');
+
+        if (componentPath) {
+            // Load component
+            fetch(componentPath)
+                .then(response => {
+                    if (!response.ok) throw new Error('Component not found');
+                    return response.text();
+                })
+                .then(html => {
+                    componentHTML = html;
+                    document.getElementById('noComponent').style.display = 'none';
+                    document.getElementById('componentContainer').innerHTML = html;
+
+                    // Update title
+                    const fileName = componentPath.split('/').pop().replace('.html', '');
+                    const title = fileName.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                    document.getElementById('componentTitle').textContent = title;
+                    document.title = title + ' - Preview';
+                })
+                .catch(error => {
+                    document.getElementById('noComponent').innerHTML = `
+                        <h2>Error Loading Component</h2>
+                        <p>Could not load: <code>${componentPath}</code></p>
+                        <p>${error.message}</p>
+                    `;
+                });
+        }
+
+        // Viewport switching
+        function setViewport(size) {
+            const body = document.body;
+            body.classList.remove('viewport-desktop', 'viewport-tablet', 'viewport-mobile');
+
+            if (size !== 'desktop') {
+                body.classList.add('viewport-' + size);
+            }
+
+            // Update active button
+            document.querySelectorAll('.preview-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + size).classList.add('active');
+        }
+
+        // Copy code to clipboard
+        function copyCode() {
+            if (componentHTML) {
+                navigator.clipboard.writeText(componentHTML).then(() => {
+                    const btn = document.querySelector('.preview-btn:last-child');
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => btn.textContent = originalText, 2000);
+                });
+            }
+        }
+    </script>
+</body>
+</html>

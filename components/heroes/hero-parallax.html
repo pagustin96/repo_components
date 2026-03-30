@@ -1,0 +1,135 @@
+<!-- Hero Parallax - Hero with parallax scrolling effect -->
+<section class="relative min-h-screen overflow-hidden" id="hero-parallax">
+    <!-- Parallax Background Layers -->
+    <div class="parallax-container absolute inset-0">
+        <!-- Background Layer (moves slowest) -->
+        <div class="parallax-layer parallax-back absolute inset-0" data-speed="0.2">
+            <div class="w-full h-[120%] bg-gradient-to-br from-primary-900 via-primary-800 to-gray-900"></div>
+        </div>
+
+        <!-- Middle Layer (floating shapes) -->
+        <div class="parallax-layer parallax-mid absolute inset-0" data-speed="0.5">
+            <div class="absolute top-20 left-[10%] w-32 h-32 bg-primary-500/20 rounded-full blur-2xl"></div>
+            <div class="absolute top-40 right-[20%] w-48 h-48 bg-accent-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-40 left-[30%] w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-[10%] w-40 h-40 bg-cyan-500/20 rounded-full blur-2xl"></div>
+        </div>
+
+        <!-- Front decorative elements -->
+        <div class="parallax-layer parallax-front absolute inset-0" data-speed="0.8">
+            <div class="absolute top-32 left-[5%] w-4 h-4 bg-white/30 rounded-full"></div>
+            <div class="absolute top-48 right-[15%] w-3 h-3 bg-white/20 rounded-full"></div>
+            <div class="absolute bottom-48 left-[25%] w-2 h-2 bg-white/40 rounded-full"></div>
+            <div class="absolute top-1/3 right-[5%] w-5 h-5 bg-white/10 rounded-full"></div>
+        </div>
+    </div>
+
+    <!-- Content (no parallax, stays centered) -->
+    <div class="relative z-10 min-h-screen flex items-center">
+        <div class="container-custom text-center">
+            <div class="max-w-4xl mx-auto">
+                <!-- Floating Badge -->
+                <div class="inline-flex items-center gap-2 px-6 py-3 bg-white/10 backdrop-blur-lg rounded-full border border-white/20 mb-8 animate-fade-in">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-white/90 text-sm font-medium">Now available in 150+ countries</span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight animate-slide-up">
+                    Create Magic with
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400">
+                        Every Click
+                    </span>
+                </h1>
+
+                <!-- Description -->
+                <p class="text-xl text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed animate-slide-up animation-delay-100">
+                    Experience the next generation of digital creation. Powerful tools, infinite possibilities, all in one beautiful platform.
+                </p>
+
+                <!-- CTAs -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-slide-up animation-delay-200">
+                    <a href="#" class="btn btn-lg bg-white text-gray-900 hover:bg-gray-100 shadow-lg shadow-white/25">
+                        Get Started Free
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="btn btn-lg bg-white/10 backdrop-blur border border-white/20 text-white hover:bg-white/20">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        Watch Demo
+                    </a>
+                </div>
+
+                <!-- Floating Stats Cards -->
+                <div class="relative max-w-3xl mx-auto">
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 transform hover:-translate-y-1 transition-transform">
+                            <div class="text-3xl font-bold text-white mb-1">10M+</div>
+                            <div class="text-white/60 text-sm">Active Creators</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 transform hover:-translate-y-1 transition-transform">
+                            <div class="text-3xl font-bold text-white mb-1">500K+</div>
+                            <div class="text-white/60 text-sm">Projects Daily</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/10 transform hover:-translate-y-1 transition-transform">
+                            <div class="text-3xl font-bold text-white mb-1">99.9%</div>
+                            <div class="text-white/60 text-sm">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+        <a href="#next-section" class="flex flex-col items-center text-white/50 hover:text-white transition-colors">
+            <span class="text-sm mb-2">Discover more</span>
+            <div class="w-6 h-10 rounded-full border-2 border-current p-1">
+                <div class="w-1 h-2 bg-current rounded-full mx-auto animate-bounce"></div>
+            </div>
+        </a>
+    </div>
+</section>
+
+<script>
+    // Simple parallax effect on scroll
+    (function() {
+        const parallaxLayers = document.querySelectorAll('.parallax-layer');
+
+        function updateParallax() {
+            const scrolled = window.scrollY;
+            const heroSection = document.getElementById('hero-parallax');
+
+            if (!heroSection) return;
+
+            const heroHeight = heroSection.offsetHeight;
+
+            if (scrolled < heroHeight) {
+                parallaxLayers.forEach(layer => {
+                    const speed = parseFloat(layer.dataset.speed) || 0.5;
+                    const yPos = -(scrolled * speed);
+                    layer.style.transform = `translateY(${yPos}px)`;
+                });
+            }
+        }
+
+        window.addEventListener('scroll', updateParallax, { passive: true });
+    })();
+</script>
+
+<style>
+    .parallax-container {
+        perspective: 1px;
+        transform-style: preserve-3d;
+    }
+
+    .parallax-layer {
+        will-change: transform;
+        transition: transform 0.1s linear;
+    }
+</style>

@@ -1,0 +1,51 @@
+<!-- Live Notifications - Social proof notifications -->
+
+<!-- Fixed Bottom Left -->
+<div class="fixed bottom-4 left-4 z-50 max-w-sm" data-live-notification>
+    <div class="bg-white rounded-xl shadow-lg p-4 flex items-center gap-4 animate-slide-up">
+        <img src="https://i.pravatar.cc/48?img=3" alt="" class="w-12 h-12 rounded-full">
+        <div class="flex-1">
+            <p class="text-sm text-gray-900">
+                <span class="font-semibold">John from New York</span> just purchased
+            </p>
+            <p class="text-xs text-gray-500">2 minutes ago</p>
+        </div>
+        <button type="button" class="text-gray-400 hover:text-gray-600" onclick="this.closest('[data-live-notification]').remove()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+        </button>
+    </div>
+</div>
+
+<!-- Compact Notification -->
+<div class="fixed bottom-4 left-4 z-50" data-live-notification-compact>
+    <div class="bg-gray-900 text-white rounded-lg px-4 py-2 text-sm flex items-center gap-2 shadow-lg">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        <span>Sarah just signed up <span class="text-gray-400">· 1 min ago</span></span>
+    </div>
+</div>
+
+<!-- With Product Image -->
+<div class="fixed bottom-4 left-4 z-50 max-w-xs">
+    <div class="bg-white rounded-xl shadow-lg overflow-hidden flex">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=80&h=80&fit=crop"
+            alt="Product"
+            class="w-20 h-20 object-cover">
+        <div class="p-3 flex-1">
+            <p class="text-sm font-medium text-gray-900">Premium Course</p>
+            <p class="text-xs text-gray-500">Mike from LA purchased</p>
+            <p class="text-xs text-green-600">verified purchase</p>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes slide-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide-up {
+        animation: slide-up 0.3s ease-out;
+    }
+</style>

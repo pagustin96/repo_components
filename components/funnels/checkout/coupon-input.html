@@ -1,0 +1,61 @@
+<!-- Coupon Input - Discount code input component -->
+
+<!-- Expandable Style -->
+<div data-coupon-wrapper>
+    <button type="button" class="text-primary-600 text-sm hover:underline" data-coupon-toggle>
+        Have a coupon code?
+    </button>
+    <div class="hidden mt-3" data-coupon-form>
+        <div class="flex gap-2">
+            <input type="text" class="input flex-1" placeholder="Enter coupon code" data-coupon-input>
+            <button type="button" class="btn btn-secondary" data-coupon-apply>Apply</button>
+        </div>
+        <!-- Success State -->
+        <div class="hidden mt-2 p-2 bg-green-50 rounded text-sm text-green-700" data-coupon-success>
+            <span class="font-medium">SAVE20</span> applied! You saved $43.20
+        </div>
+        <!-- Error State -->
+        <div class="hidden mt-2 p-2 bg-red-50 rounded text-sm text-red-700" data-coupon-error>
+            Invalid coupon code. Please try again.
+        </div>
+    </div>
+</div>
+
+<!-- Inline Style -->
+<div class="flex gap-2">
+    <div class="relative flex-1">
+        <input type="text" class="input pr-20" placeholder="Coupon code">
+        <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 text-primary-600 text-sm font-medium hover:text-primary-700">
+            Apply
+        </button>
+    </div>
+</div>
+
+<!-- Applied Coupon Display -->
+<div class="flex items-center justify-between p-3 bg-green-50 border border-green-200 rounded-lg">
+    <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        <span class="text-green-800">
+            <span class="font-semibold">SAVE20</span> - 20% off applied
+        </span>
+    </div>
+    <button type="button" class="text-green-600 hover:text-green-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+    </button>
+</div>
+
+<script>
+    // Coupon toggle functionality
+    document.querySelectorAll('[data-coupon-toggle]').forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const wrapper = toggle.closest('[data-coupon-wrapper]');
+            const form = wrapper.querySelector('[data-coupon-form]');
+            form.classList.toggle('hidden');
+            toggle.classList.add('hidden');
+        });
+    });
+</script>

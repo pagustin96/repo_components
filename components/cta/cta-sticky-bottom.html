@@ -1,0 +1,50 @@
+<!-- CTA Sticky Bottom - Fixed bottom bar CTA -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-lg transform translate-y-full transition-transform duration-300" id="sticky-cta" data-sticky-cta>
+    <div class="container-custom py-4">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Content -->
+            <div class="text-center sm:text-left">
+                <div class="font-semibold text-gray-900">Ready to get started?</div>
+                <div class="text-sm text-gray-600">Join 10,000+ customers today</div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex items-center gap-4">
+                <span class="hidden md:block text-sm text-gray-500">
+                    <span class="line-through">$99</span>
+                    <span class="text-green-600 font-semibold ml-1">$49/mo</span>
+                </span>
+                <a href="#" class="btn btn-primary">
+                    Start Free Trial
+                </a>
+                <button type="button" class="text-gray-400 hover:text-gray-600 p-2" onclick="this.closest('[data-sticky-cta]').classList.add('translate-y-full')" aria-label="Close">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Show sticky CTA after scrolling past a certain point
+    (function() {
+        const stickyCta = document.querySelector('[data-sticky-cta]');
+        if (!stickyCta) return;
+
+        let shown = false;
+
+        function checkScroll() {
+            const scrolled = window.scrollY;
+            const threshold = window.innerHeight * 0.5;
+
+            if (scrolled > threshold && !shown) {
+                stickyCta.classList.remove('translate-y-full');
+                shown = true;
+            }
+        }
+
+        window.addEventListener('scroll', checkScroll, { passive: true });
+    })();
+</script>
